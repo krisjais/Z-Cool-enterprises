@@ -18,7 +18,7 @@ export default async function ProductsPage() {
   const products = await getProducts();
 
   return (
-    <div className="bg-[#FBFBFA] min-h-screen text-slate-900 pt-6 pb-14 sm:pt-8 sm:pb-16">
+    <div className="bg-[#F8F8F6] min-h-screen text-[#0F172A] pt-6 pb-14 sm:pt-8 sm:pb-16">
       <Container>
         <Suspense fallback={<CatalogLoading />}>
           <ProductCatalogView products={products} />

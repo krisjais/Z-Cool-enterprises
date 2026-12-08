@@ -180,28 +180,27 @@ function filterStaticProducts(query = {}) {
  * Static categories fallback generator matching backend shape.
  */
 function getStaticCategories() {
-  const isReview = isCatalogueReviewModeActive();
+  const activeProducts = isCatalogueReviewModeActive()
+    ? PRODUCTS_CATALOG.filter(matchesReviewMode)
+    : PRODUCTS_CATALOG;
+
   return {
     categories: CATEGORIES_LIST.map((c) => {
-      const isReviewCat =
-        c.name.toLowerCase().includes('scroll') ||
-        c.id.toLowerCase().includes('scroll') ||
-        c.name.toLowerCase().includes('danfoss') ||
-        c.name.toLowerCase().includes('rotary') ||
-        c.id.toLowerCase().includes('rotary') ||
-        c.name.toLowerCase().includes('highly') ||
-        c.name.toLowerCase().includes('reciprocating') ||
-        c.id.toLowerCase().includes('reciprocating') ||
-        c.name.toLowerCase().includes('tecumseh');
+      const catIdLower = c.id.toLowerCase();
+      const catNameLower = c.name.toLowerCase();
+      const count = activeProducts.filter((p) => {
+        const pCat = (p.category || '').toLowerCase();
+        return pCat.includes(catIdLower) || pCat.includes(catNameLower) || catNameLower.includes(pCat);
+      }).length;
       return {
         _id: c.id,
         name: c.name,
         slug: c.id,
         description: c.desc,
-        productCount: isReview ? (isReviewCat ? 1 : 0) : 0,
+        productCount: count,
       };
     }),
-    totalProducts: isReview ? 3 : PRODUCTS_CATALOG.length,
+    totalProducts: activeProducts.length,
   };
 }
 

@@ -6,16 +6,23 @@ import { X, Send, ShieldCheck, CheckCircle2, MessageSquare } from 'lucide-react'
 import toast from 'react-hot-toast';
 import PhotoUpload from './PhotoUpload';
 import { submitInquiry } from '@/lib/api';
-import { COMPANY_DETAILS } from '@/constants/company';
 
-export default function QuoteModal({ isOpen, onClose, initialProduct = null }) {
+export default function QuoteModal({
+  isOpen,
+  onClose,
+  initialProduct = null,
+  defaultModel = '',
+}) {
+  const resolvedBrand = initialProduct?.brand || '';
+  const resolvedModel = initialProduct?.code || initialProduct?.name || defaultModel || '';
+
   const [formData, setFormData] = useState({
     name: '',
     company: '',
     phone: '',
     email: '',
-    brand: initialProduct?.brand || '',
-    model: initialProduct?.code || initialProduct?.name || '',
+    brand: resolvedBrand,
+    model: resolvedModel,
     quantity: '1 Unit',
     requirement: '',
     consentGiven: false,
@@ -27,27 +34,35 @@ export default function QuoteModal({ isOpen, onClose, initialProduct = null }) {
   const [inquiryRef, setInquiryRef] = useState(null);
   const [whatsappUrl, setWhatsappUrl] = useState('');
 
-  // Sync formData with initialProduct when modal opens
+  // Sync formData with initialProduct or defaultModel when modal opens
   useEffect(() => {
-    if (isOpen && initialProduct) {
-      // eslint-disable-next-line react-hooks/set-state-in-effect
+    if (isOpen && (initialProduct || defaultModel)) {
       setFormData((prev) => ({
         ...prev,
-        brand: initialProduct.brand || prev.brand,
-        model: initialProduct.code || initialProduct.name || prev.model,
+        brand: initialProduct?.brand || prev.brand,
+        model: initialProduct?.code || initialProduct?.name || defaultModel || prev.model,
       }));
     }
-  }, [isOpen, initialProduct]);
+  }, [isOpen, initialProduct, defaultModel]);
 
-  // Close on Escape key press
+  // Lock page scroll while modal is open & handle Escape key
   useEffect(() => {
+    if (!isOpen) return undefined;
+
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
     const handleKeyDown = (e) => {
-      if (e.key === 'Escape' && isOpen) {
+      if (e.key === 'Escape') {
         onClose();
       }
     };
     window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
+
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', handleKeyDown);
+    };
   }, [isOpen, onClose]);
 
   if (!isOpen) return null;
@@ -95,7 +110,6 @@ export default function QuoteModal({ isOpen, onClose, initialProduct = null }) {
         setSubmitted(true);
         toast.success('Quote request registered successfully!');
 
-        // Format message for WhatsApp directly to +91 99209 06508
         const waLines = [
           `*NEW COMPRESSOR QUOTE INQUIRY*`,
           `*Ref ID:* #${refId}`,
@@ -118,7 +132,6 @@ export default function QuoteModal({ isOpen, onClose, initialProduct = null }) {
         const directWaUrl = `https://wa.me/919920906508?text=${encodeURIComponent(waLines.join('\n'))}`;
         setWhatsappUrl(directWaUrl);
 
-        // Directly open WhatsApp with pre-filled message
         if (typeof window !== 'undefined') {
           window.open(directWaUrl, '_blank', 'noopener,noreferrer');
         }
@@ -134,7 +147,7 @@ export default function QuoteModal({ isOpen, onClose, initialProduct = null }) {
 
   return (
     <div
-      className="fixed inset-0 z-[99999] flex items-center justify-center p-4 bg-[#0A192F]/80 backdrop-blur-xs animate-fadeIn"
+      className="fixed inset-0 z-[99999] flex items-end sm:items-center justify-center sm:p-4 bg-[#0A1E36]/75 backdrop-blur-xs"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
@@ -142,26 +155,27 @@ export default function QuoteModal({ isOpen, onClose, initialProduct = null }) {
       aria-modal="true"
       aria-labelledby="quote-modal-title"
     >
-      <div className="relative w-full max-w-xl bg-white rounded-xl shadow-2xl border border-slate-200 overflow-hidden flex flex-col max-h-[90vh]">
-        
+      <div className="relative w-full max-w-xl bg-white rounded-t-xl sm:rounded-xl shadow-2xl border border-slate-200 overflow-hidden flex flex-col max-h-[92dvh] sm:max-h-[90vh]">
+
         {/* Modal Header */}
-        <div className="bg-[#0A192F] text-white px-4 sm:px-6 py-3.5 sm:py-4 flex items-center justify-between">
-          <div className="flex items-center gap-2.5 sm:gap-3">
-            <div className="w-7 h-7 sm:w-8 sm:h-8 rounded bg-[#1D6FA3] flex items-center justify-center font-mono font-bold text-xs text-white shrink-0">
+        <div className="bg-[#0A1E36] text-white px-4 sm:px-6 py-4 flex items-center justify-between shrink-0">
+          <div className="flex items-center gap-3 min-w-0">
+            <div className="w-8 h-8 rounded bg-[#0E4B75] flex items-center justify-center font-mono font-bold text-xs text-white shrink-0 border border-white/15">
               Z
             </div>
-            <div>
-              <h3 id="quote-modal-title" className="font-display font-bold text-sm sm:text-base text-white">
-                REQUEST COMPRESSOR QUOTE
+            <div className="min-w-0">
+              <h3 id="quote-modal-title" className="font-bold text-sm sm:text-base text-white tracking-tight truncate">
+                Request Compressor Quote
               </h3>
-              <p className="font-mono text-[9px] sm:text-[10px] text-[#0EA6A6] uppercase tracking-widest">
-                TECHNICAL PROCUREMENT & AVAILABILITY DESK
+              <p className="font-mono text-[10px] text-sky-300 uppercase tracking-widest truncate">
+                Mumbai Technical Procurement Desk
               </p>
             </div>
           </div>
           <button
+            type="button"
             onClick={onClose}
-            className="text-slate-400 hover:text-white p-1.5 transition-colors rounded hover:bg-white/10 cursor-pointer min-h-[36px] min-w-[36px] flex items-center justify-center"
+            className="text-slate-300 hover:text-white p-1.5 transition-colors rounded-md hover:bg-white/10 cursor-pointer min-h-[38px] min-w-[38px] flex items-center justify-center shrink-0"
             aria-label="Close modal"
           >
             <X size={18} />
@@ -169,24 +183,24 @@ export default function QuoteModal({ isOpen, onClose, initialProduct = null }) {
         </div>
 
         {/* Modal Body */}
-        <div className="p-4 sm:p-6 overflow-y-auto flex-grow">
+        <div className="p-4 sm:p-6 overflow-y-auto flex-grow pb-safe">
           {submitted ? (
-            <div className="py-8 flex flex-col items-center justify-center text-center space-y-3">
-              <div className="w-14 h-14 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center">
-                <CheckCircle2 size={32} />
+            <div className="py-6 flex flex-col items-center justify-center text-center space-y-3.5">
+              <div className="w-14 h-14 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center">
+                <CheckCircle2 size={30} />
               </div>
-              <h4 className="font-display font-bold text-xl text-slate-900">Quote Request Registered</h4>
-              <p className="text-slate-600 text-xs max-w-md font-sans leading-relaxed">
-                Thank you, <strong className="text-slate-900">{formData.name}</strong>. Your inquiry has been registered directly in our Mumbai technical dispatch system.
+              <h4 className="font-bold text-xl text-[#0A1E36]">Quote Request Registered</h4>
+              <p className="text-slate-600 text-xs sm:text-sm max-w-md leading-relaxed">
+                Thank you, <strong className="text-slate-900">{formData.name}</strong>. Your inquiry has been registered in our Mumbai technical dispatch system.
               </p>
               {inquiryRef && (
-                <div className="bg-slate-50 border border-slate-200 px-3.5 py-2 rounded-lg font-mono text-xs text-slate-700">
+                <div className="bg-slate-50 border border-slate-200 px-3.5 py-2 rounded-md font-mono text-xs text-slate-700">
                   <span className="text-slate-500 mr-2">REFERENCE ID:</span>
-                  <span className="font-bold text-[#1D6FA3] tracking-wider">{String(inquiryRef)}</span>
+                  <span className="font-bold text-[#0E4B75] tracking-wider">{String(inquiryRef)}</span>
                 </div>
               )}
-              <p className="text-slate-500 text-[11px] font-sans">
-                Our sourcing engineers will review your model requirements and contact you at <strong className="text-slate-800">{formData.phone}</strong>.
+              <p className="text-slate-500 text-xs">
+                Our sourcing engineers will review availability and contact you at <strong className="text-slate-800">{formData.phone}</strong>.
               </p>
               <div className="pt-3 flex flex-col sm:flex-row items-center justify-center gap-3 w-full">
                 {whatsappUrl && (
@@ -194,10 +208,10 @@ export default function QuoteModal({ isOpen, onClose, initialProduct = null }) {
                     href={whatsappUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-full sm:w-auto px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-mono text-xs uppercase tracking-wider rounded-lg font-bold flex items-center justify-center gap-2 cursor-pointer transition-colors shadow-xs"
+                    className="w-full sm:w-auto min-h-[44px] px-5 py-2.5 bg-[#15803D] hover:bg-[#166534] text-white text-xs font-semibold uppercase tracking-wider rounded-md flex items-center justify-center gap-2 cursor-pointer transition-colors shadow-xs"
                   >
                     <MessageSquare size={16} />
-                    <span>Send via WhatsApp (+91 99209 06508)</span>
+                    <span>Send via WhatsApp</span>
                   </a>
                 )}
                 <button
@@ -209,7 +223,7 @@ export default function QuoteModal({ isOpen, onClose, initialProduct = null }) {
                     setWhatsappUrl('');
                     onClose();
                   }}
-                  className="w-full sm:w-auto px-5 py-2.5 bg-[#0A192F] hover:bg-slate-800 text-white font-mono text-xs uppercase tracking-wider rounded-lg font-bold cursor-pointer transition-colors shadow-xs"
+                  className="w-full sm:w-auto min-h-[44px] px-5 py-2.5 bg-[#0A1E36] hover:bg-[#112A4A] text-white text-xs font-semibold uppercase tracking-wider rounded-md cursor-pointer transition-colors"
                 >
                   Close Window
                 </button>
@@ -217,106 +231,113 @@ export default function QuoteModal({ isOpen, onClose, initialProduct = null }) {
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="space-y-4">
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                 <div>
-                  <label className="block font-mono text-[11px] font-semibold text-slate-700 uppercase tracking-wider mb-1">
+                  <label htmlFor="modal-name" className="block font-mono text-[11px] font-semibold text-slate-700 uppercase tracking-wider mb-1">
                     Your Name *
                   </label>
                   <input
+                    id="modal-name"
                     type="text"
                     name="name"
                     required
                     placeholder="e.g. Rahul Sharma"
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                    className="w-full px-3 py-2 border border-slate-300 rounded text-xs focus:outline-none focus:border-[#1D6FA3]"
+                    className="w-full min-h-[42px] px-3 py-2 border border-slate-300 rounded-md text-sm focus:outline-none focus:border-[#0E4B75] focus:ring-2 focus:ring-[#0E4B75]/15"
                   />
                 </div>
 
                 <div>
-                  <label className="block font-mono text-[11px] font-semibold text-slate-700 uppercase tracking-wider mb-1">
+                  <label htmlFor="modal-phone" className="block font-mono text-[11px] font-semibold text-slate-700 uppercase tracking-wider mb-1">
                     Phone / WhatsApp *
                   </label>
                   <input
+                    id="modal-phone"
                     type="tel"
                     name="phone"
                     required
                     placeholder="+91 98765 43210"
                     value={formData.phone}
                     onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                    className="w-full px-3 py-2 border border-slate-300 rounded text-xs focus:outline-none focus:border-[#1D6FA3]"
+                    className="w-full min-h-[42px] px-3 py-2 border border-slate-300 rounded-md text-sm focus:outline-none focus:border-[#0E4B75] focus:ring-2 focus:ring-[#0E4B75]/15"
                   />
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                 <div>
-                  <label className="block font-mono text-[11px] font-semibold text-slate-700 uppercase tracking-wider mb-1">
+                  <label htmlFor="modal-company" className="block font-mono text-[11px] font-semibold text-slate-700 uppercase tracking-wider mb-1">
                     Company Name
                   </label>
                   <input
+                    id="modal-company"
                     type="text"
                     name="company"
                     placeholder="e.g. Apex HVAC Services"
                     value={formData.company}
                     onChange={(e) => setFormData({ ...formData, company: e.target.value })}
-                    className="w-full px-3 py-2 border border-slate-300 rounded text-xs focus:outline-none focus:border-[#1D6FA3]"
+                    className="w-full min-h-[42px] px-3 py-2 border border-slate-300 rounded-md text-sm focus:outline-none focus:border-[#0E4B75] focus:ring-2 focus:ring-[#0E4B75]/15"
                   />
                 </div>
 
                 <div>
-                  <label className="block font-mono text-[11px] font-semibold text-slate-700 uppercase tracking-wider mb-1">
+                  <label htmlFor="modal-email" className="block font-mono text-[11px] font-semibold text-slate-700 uppercase tracking-wider mb-1">
                     Email Address
                   </label>
                   <input
+                    id="modal-email"
                     type="email"
                     name="email"
                     placeholder="name@company.com"
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                    className="w-full px-3 py-2 border border-slate-300 rounded text-xs focus:outline-none focus:border-[#1D6FA3]"
+                    className="w-full min-h-[42px] px-3 py-2 border border-slate-300 rounded-md text-sm focus:outline-none focus:border-[#0E4B75] focus:ring-2 focus:ring-[#0E4B75]/15"
                   />
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
                 <div>
-                  <label className="block font-mono text-[11px] font-semibold text-slate-700 uppercase tracking-wider mb-1">
+                  <label htmlFor="modal-brand" className="block font-mono text-[11px] font-semibold text-slate-700 uppercase tracking-wider mb-1">
                     Brand
                   </label>
                   <input
+                    id="modal-brand"
                     type="text"
                     name="brand"
                     placeholder="Copeland / Daikin"
                     value={formData.brand}
                     onChange={(e) => setFormData({ ...formData, brand: e.target.value })}
-                    className="w-full px-3 py-2 border border-slate-300 rounded text-xs focus:outline-none focus:border-[#1D6FA3]"
+                    className="w-full min-h-[42px] px-3 py-2 border border-slate-300 rounded-md text-sm focus:outline-none focus:border-[#0E4B75] focus:ring-2 focus:ring-[#0E4B75]/15"
                   />
                 </div>
 
                 <div>
-                  <label className="block font-mono text-[11px] font-semibold text-slate-700 uppercase tracking-wider mb-1">
+                  <label htmlFor="modal-model" className="block font-mono text-[11px] font-semibold text-slate-700 uppercase tracking-wider mb-1">
                     Model / Part No.
                   </label>
                   <input
+                    id="modal-model"
                     type="text"
                     name="model"
                     placeholder="e.g. ZR72KC-TFD"
                     value={formData.model}
                     onChange={(e) => setFormData({ ...formData, model: e.target.value })}
-                    className="w-full px-3 py-2 border border-slate-300 rounded text-xs focus:outline-none focus:border-[#1D6FA3]"
+                    className="w-full min-h-[42px] px-3 py-2 border border-slate-300 rounded-md text-sm focus:outline-none focus:border-[#0E4B75] focus:ring-2 focus:ring-[#0E4B75]/15"
                   />
                 </div>
 
                 <div>
-                  <label className="block font-mono text-[11px] font-semibold text-slate-700 uppercase tracking-wider mb-1">
+                  <label htmlFor="modal-qty" className="block font-mono text-[11px] font-semibold text-slate-700 uppercase tracking-wider mb-1">
                     Quantity
                   </label>
                   <select
+                    id="modal-qty"
                     name="quantity"
                     value={formData.quantity}
                     onChange={(e) => setFormData({ ...formData, quantity: e.target.value })}
-                    className="w-full px-3 py-2 border border-slate-300 rounded text-xs focus:outline-none focus:border-[#1D6FA3]"
+                    className="w-full min-h-[42px] px-3 py-2 border border-slate-300 rounded-md text-sm bg-white focus:outline-none focus:border-[#0E4B75] focus:ring-2 focus:ring-[#0E4B75]/15"
                   >
                     <option value="1 Unit">1 Unit</option>
                     <option value="2-5 Units">2 - 5 Units</option>
@@ -326,44 +347,43 @@ export default function QuoteModal({ isOpen, onClose, initialProduct = null }) {
                 </div>
               </div>
 
-              {/* Photo Upload Component */}
               <PhotoUpload
                 onPhotoSelect={(file) => setPhoto(file)}
                 label="Compressor Nameplate Photo (Optional)"
               />
 
               <div>
-                <label className="block font-mono text-[11px] font-semibold text-slate-700 uppercase tracking-wider mb-1">
-                  Operating Notes / Equipment Requirements
+                <label htmlFor="modal-notes" className="block font-mono text-[11px] font-semibold text-slate-700 uppercase tracking-wider mb-1">
+                  Operating Notes / Voltage / Refrigerant
                 </label>
                 <textarea
-                  rows={3}
-                  placeholder="Specify chiller brand, refrigerant, or urgency..."
+                  id="modal-notes"
+                  rows={2}
+                  placeholder="Specify chiller brand, refrigerant (R22/R410A/R407C), or voltage..."
                   value={formData.requirement}
                   onChange={(e) => setFormData({ ...formData, requirement: e.target.value })}
-                  className="w-full px-3 py-2 border border-slate-300 rounded text-xs focus:outline-none focus:border-[#1D6FA3]"
+                  className="w-full px-3 py-2 border border-slate-300 rounded-md text-sm focus:outline-none focus:border-[#0E4B75] focus:ring-2 focus:ring-[#0E4B75]/15"
                 />
               </div>
 
-              {/* Privacy Policy Acknowledgement Checkbox */}
-              <div className="pt-1">
+              <div className="pt-0.5">
                 <div className="flex items-start gap-2.5">
                   <input
                     id="modal-quote-consent"
                     type="checkbox"
                     checked={formData.consentGiven}
                     onChange={(e) => setFormData({ ...formData, consentGiven: e.target.checked })}
-                    className="mt-0.5 h-3.5 w-3.5 rounded border-slate-300 text-[#1D6FA3] focus:ring-2 focus:ring-[#1D6FA3]/30 cursor-pointer"
+                    className="mt-1 h-4 w-4 rounded border-slate-300 text-[#0E4B75] focus:ring-2 focus:ring-[#0E4B75]/30 cursor-pointer"
                   />
                   <label
                     htmlFor="modal-quote-consent"
-                    className="text-[11px] text-slate-600 leading-snug cursor-pointer select-none"
+                    className="text-xs text-slate-600 leading-snug cursor-pointer select-none"
                   >
                     I have read the{' '}
                     <Link
                       href="/privacy"
                       target="_blank"
-                      className="text-[#1D6FA3] font-semibold underline underline-offset-2 hover:text-[#165680]"
+                      className="text-[#0E4B75] font-semibold underline underline-offset-2 hover:text-[#093757]"
                     >
                       Privacy Policy
                     </Link>{' '}
@@ -372,19 +392,19 @@ export default function QuoteModal({ isOpen, onClose, initialProduct = null }) {
                 </div>
               </div>
 
-              <div className="pt-2 flex items-center justify-between gap-4">
-                <div className="flex items-center gap-1.5 font-mono text-[10px] text-slate-500">
-                  <ShieldCheck size={14} className="text-emerald-600" />
-                  <span>Direct Sourcing Desk</span>
+              <div className="pt-2 flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-between gap-3">
+                <div className="flex items-center justify-center sm:justify-start gap-1.5 font-mono text-[11px] text-slate-500">
+                  <ShieldCheck size={14} className="text-[#15803D]" />
+                  <span>Direct Mumbai Technical Desk</span>
                 </div>
 
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="px-5 py-2.5 bg-[#1D6FA3] hover:bg-[#165680] text-white font-mono text-xs font-bold uppercase tracking-wider rounded transition-colors flex items-center gap-2 shadow-xs cursor-pointer disabled:opacity-50"
+                  className="min-h-[44px] px-6 py-2.5 bg-[#0E4B75] hover:bg-[#093757] text-white font-semibold text-xs uppercase tracking-wider rounded-md transition-colors flex items-center justify-center gap-2 shadow-xs cursor-pointer disabled:opacity-50"
                 >
                   <Send size={15} />
-                  <span>{isSubmitting ? 'Sending...' : 'Submit Inquiry'}</span>
+                  <span>{isSubmitting ? 'Submitting...' : 'Submit Inquiry'}</span>
                 </button>
               </div>
             </form>

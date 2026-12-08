@@ -1,8 +1,23 @@
 import React from 'react';
+import { Inter, JetBrains_Mono } from 'next/font/google';
 import '../styles/globals.css';
 import RootProvider from '../providers/RootProvider';
 import AppShell from '../components/layout/AppShell';
 import { getOrganizationSchema, getSiteUrl } from '../utils/seo';
+
+const inter = Inter({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700', '800'],
+  variable: '--font-sans',
+  display: 'swap',
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-mono',
+  display: 'swap',
+});
 
 const siteUrl = getSiteUrl();
 
@@ -57,14 +72,14 @@ export default function RootLayout({ children }) {
   const orgSchema = getOrganizationSchema();
 
   return (
-    <html lang="en" className="scroll-smooth">
+    <html lang="en" className={`${inter.variable} ${jetbrainsMono.variable} scroll-smooth`}>
       <head>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(orgSchema) }}
         />
       </head>
-      <body className="bg-[#FBFBFA] text-[#18181B] selection:bg-[#0E4B75] selection:text-white antialiased">
+      <body className="bg-[#F8F8F6] text-[#0F172A] selection:bg-[#0E4B75] selection:text-white antialiased">
         <RootProvider>
           <AppShell>{children}</AppShell>
         </RootProvider>

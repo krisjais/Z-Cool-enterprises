@@ -1,9 +1,12 @@
 import React from 'react';
 import HeroSection from '@/components/home/HeroSection';
+import TrustStripSection from '@/components/home/TrustStripSection';
 import NameplateMatchingSection from '@/components/home/NameplateMatchingSection';
 import CompressorCategoriesSection from '@/components/home/CompressorCategoriesSection';
-import VerifiedSpotlightSection from '@/components/home/VerifiedSpotlightSection';
+import FeaturedModelsSection from '@/components/home/FeaturedModelsSection';
+import MatchingProcessSection from '@/components/home/MatchingProcessSection';
 import ApplicationsSection from '@/components/home/ApplicationsSection';
+import TechnicalDocumentationSection from '@/components/home/TechnicalDocumentationSection';
 import AboutSection from '@/components/home/AboutSection';
 import HomeQuoteSection from '@/components/home/HomeQuoteSection';
 
@@ -17,26 +20,35 @@ export const metadata = generateSEO({
 
 export default function HomePage() {
   return (
-    <div className="bg-[#FBFBFA] text-[#18181B] min-h-screen">
-      {/* 1. HERO: B2B Compressor Sourcing & Replacement Focus */}
+    <div className="bg-[#F8F8F6] text-[#0F172A] min-h-screen">
+      {/* 02. HERO: Editorial B2B Compressor Sourcing & Representative Stage */}
       <HeroSection />
 
-      {/* 2. MATCHING: Practical Nameplate & Model Identification Guide */}
+      {/* 03. TRUST STRIP: Verifiable Sourcing Capabilities */}
+      <TrustStripSection />
+
+      {/* 04. FINDER & MATCHING: Model Search + Nameplate Photo Upload */}
       <NameplateMatchingSection />
 
-      {/* 3. TAXONOMY: Core Compressor Engineering Categories */}
+      {/* 05. CATEGORIES: Four Core Compressor Architectures */}
       <CompressorCategoriesSection />
 
-      {/* 4. SPOTLIGHT: Verified Representative Sourcing References */}
-      <VerifiedSpotlightSection />
+      {/* 06. FEATURED MODELS: Verified Catalogue References */}
+      <FeaturedModelsSection />
 
-      {/* 5. APPLICATIONS: Commercial & Industrial HVAC Facilities Served */}
+      {/* 07. HOW MODEL MATCHING WORKS: 3-Step Technical Sequence */}
+      <MatchingProcessSection />
+
+      {/* 08. COMMERCIAL APPLICATIONS: Image-Led Facilities Served */}
       <ApplicationsSection />
 
-      {/* 6. ABOUT: Business Details, Legal Status & Sourcing Overview */}
+      {/* 09. TECHNICAL DOCUMENTATION: OEM Datasheets & Specs */}
+      <TechnicalDocumentationSection />
+
+      {/* 10. ABOUT Z COOL: Concise Mumbai Technical Desk Intro */}
       <AboutSection />
 
-      {/* 7. QUOTE: Direct On-Page Quote Submission & Mumbai Desk Connect */}
+      {/* 11. FINAL CONTACT CTA: Quote, Nameplate & WhatsApp Desk */}
       <HomeQuoteSection />
     </div>
   );

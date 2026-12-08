@@ -1,46 +1,45 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
-
 @import "tailwindcss";
 
-/* ── Z COOL ENTERPRISES: REFINED INDUSTRIAL B2B DESIGN SYSTEM ── */
+/* ── Z COOL ENTERPRISES: PREMIUM INDUSTRIAL EDITORIAL DESIGN SYSTEM ── */
 @layer base {
   :root {
-    /* Warm off-white & light stone page canvas */
-    --bg-page:         #FBFBFA;   /* warm light stone canvas */
-    --bg-surface:      #FFFFFF;   /* pure white elevated card */
-    --bg-muted:        #F4F3EF;   /* warm neutral alternating section */
-    --bg-subtle:       #ECEAE4;   /* subtle architectural accent */
-    --bg-dark:         #111827;   /* deep graphite contrast */
-    --bg-dark-elevated:#1F2937;   /* elevated dark surface */
+    /* Warm industrial off-white & clean light surfaces */
+    --bg-page:          #F8F8F6;   /* warm stone-white canvas */
+    --bg-surface:       #FFFFFF;   /* crisp elevated card / stage */
+    --bg-muted:         #F1F0EC;   /* warm neutral alternating band */
+    --bg-subtle:        #E8E6E0;   /* architectural hairline surface */
+    --bg-navy:          #0A1E36;   /* deep industrial navy */
+    --bg-navy-elevated: #112A4A;   /* elevated navy surface */
 
-    /* Deep graphite & ink typography */
-    --text-primary:    #18181B;   /* deep graphite text for high contrast */
-    --text-heading:    #0F172A;   /* deep ink headings */
-    --text-secondary:  #4B5563;   /* readable neutral body */
-    --text-muted:      #6B7280;   /* secondary label neutral */
-    --text-inverted:   #F9FAFB;   /* light text on dark contrast */
-    --text-inverted-muted: #9CA3AF;
+    /* Typography ink hierarchy */
+    --text-primary:     #0F172A;   /* deep navy-slate ink */
+    --text-heading:     #0A1E36;   /* deep industrial navy headings */
+    --text-secondary:   #475569;   /* steel-grey body copy */
+    --text-muted:       #64748B;   /* secondary technical label */
+    --text-inverted:    #F8FAFC;   /* crisp light text on navy */
+    --text-inverted-muted: #94A3B8;
 
-    /* Restrained industrial blue & muted accents */
-    --accent-primary:       #0E4B75; /* authoritative industrial steel blue */
-    --accent-primary-hover: #093757; /* active state */
-    --accent-secondary:     #1E6091; /* secondary interactive blue */
-    --accent-green:         #166534; /* verified test indicator (forest emerald) */
-    --accent-green-bg:      #F0FDF4; /* verified test badge bg */
-    --accent-amber:         #B45309; /* cautionary / technical review */
+    /* Z Cool Blue & Technical Accents */
+    --accent-primary:       #0E4B75; /* Z Cool authoritative blue */
+    --accent-primary-hover: #093757; /* active / hover state */
+    --accent-secondary:     #1D6FA3; /* secondary technical blue */
+    --accent-tint:          #EAF2F8; /* subtle technical highlight */
+    --accent-green:         #15803D; /* verified / WhatsApp action */
+    --accent-green-bg:      #F0FDF4;
+    --accent-amber:         #B45309;
 
-    /* Neutral borders & dividers */
-    --border-light:    #E5E7EB;   /* subtle light divider */
-    --border-medium:   #D1D5DB;   /* input and active card border */
-    --border-dark:     #374151;   /* dark section border */
+    /* Structural Hairline Borders */
+    --border-light:     #E2E5E9;
+    --border-medium:    #CBD5E1;
+    --border-dark:      #1E3A5F;
 
-    /* Restrained, purposeful shadows */
-    --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.04);
-    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04);
-    --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.06), 0 1px 3px rgba(0, 0, 0, 0.04);
-    --shadow-lg: 0 10px 24px rgba(0, 0, 0, 0.08), 0 2px 6px rgba(0, 0, 0, 0.04);
+    /* Restrained Industrial Shadows */
+    --shadow-xs: 0 1px 2px rgba(10, 30, 54, 0.04);
+    --shadow-sm: 0 2px 6px rgba(10, 30, 54, 0.05), 0 1px 2px rgba(10, 30, 54, 0.03);
+    --shadow-md: 0 8px 20px rgba(10, 30, 54, 0.07), 0 2px 6px rgba(10, 30, 54, 0.04);
+    --shadow-lg: 0 16px 36px rgba(10, 30, 54, 0.10), 0 4px 10px rgba(10, 30, 54, 0.05);
 
-    /* Radius Tokens: Clean, industrial corners */
+    /* Industrial Radius Tokens */
     --radius-sm: 4px;
     --radius-md: 6px;
     --radius-lg: 10px;
@@ -48,12 +47,12 @@
 
     /* Transitions */
     --transition-fast: 150ms cubic-bezier(0.16, 1, 0.3, 1);
-    --transition-base: 200ms cubic-bezier(0.16, 1, 0.3, 1);
+    --transition-base: 220ms cubic-bezier(0.16, 1, 0.3, 1);
   }
 
   html, body {
     max-width: 100%;
-    overflow-x: hidden;
+    overflow-x: clip;
     margin: 0;
     padding: 0;
   }
@@ -61,7 +60,7 @@
   body {
     background-color: var(--bg-page);
     color: var(--text-primary);
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-family: var(--font-sans), -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     font-size: 16px;
@@ -70,16 +69,20 @@
   }
 
   h1, h2, h3, h4, h5, h6 {
-    font-family: 'Inter', sans-serif;
+    font-family: var(--font-sans), -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     color: var(--text-heading);
     font-weight: 700;
     letter-spacing: -0.025em;
-    line-height: 1.2;
+    line-height: 1.15;
+  }
+
+  .font-mono {
+    font-family: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   }
 
   /* Custom Clean Webkit Scrollbars */
   ::-webkit-scrollbar { width: 6px; height: 6px; }
-  ::-webkit-scrollbar-track { background: #F1F1EF; }
+  ::-webkit-scrollbar-track { background: #F1F0EC; }
   ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 3px; }
   ::-webkit-scrollbar-thumb:hover { background: #94A3B8; }
 }
@@ -93,19 +96,19 @@
   scrollbar-width: none;
 }
 
-/* Subtle Architectural Grid Pattern (Warm & Restrained) */
+/* Subtle Architectural Blueprint Grid */
 .architectural-grid {
-  background-size: 32px 32px;
-  background-image: 
-    linear-gradient(to right, rgba(24, 24, 27, 0.03) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(24, 24, 27, 0.03) 1px, transparent 1px);
+  background-size: 36px 36px;
+  background-image:
+    linear-gradient(to right, rgba(10, 30, 54, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(10, 30, 54, 0.035) 1px, transparent 1px);
 }
 
 .architectural-grid-dark {
-  background-size: 32px 32px;
-  background-image: 
-    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 36px 36px;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
 }
 
 /* Industrial Surface Card */
@@ -118,18 +121,8 @@
 }
 
 .card-industrial:hover {
-  border-color: #CBD5E1;
+  border-color: var(--border-medium);
   box-shadow: var(--shadow-sm);
-}
-
-/* Accessibility: Full Reduced Motion Support */
-@media (prefers-reduced-motion: reduce) {
-  *, ::before, ::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
 }
 
 /* Clean Form Focus & Accessible Touch States */
@@ -142,10 +135,24 @@ button, a, input, select, textarea {
   outline-offset: 2px;
 }
 
+/* Safe-area utility for fixed mobile elements */
+.pb-safe {
+  padding-bottom: max(1rem, env(safe-area-inset-bottom));
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
 /* Hide Next.js Development Indicators */
-[data-nextjs-toast], 
-[data-nextjs-dialog-overlay], 
-#__next-build-watcher, 
+[data-nextjs-toast],
+[data-nextjs-dialog-overlay],
+#__next-build-watcher,
 [data-next-badge],
 div[data-nextjs-toast-errors],
 nextjs-portal,
@@ -159,7 +166,7 @@ nextjs-portal,
 }
 
 /* Narrow mobile utility (<360px viewport) */
-@media (max-width: 359px) {
+@media (max-width: 359.98px) {
   .hide-below-360 {
     display: none !important;
   }
@@ -183,5 +190,7 @@ nextjs-portal,
   .gsap-mobile-region {
     overflow: visible !important;
   }
+  html {
+    scroll-behavior: auto !important;
+  }
 }
-

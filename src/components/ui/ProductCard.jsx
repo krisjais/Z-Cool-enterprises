@@ -3,9 +3,10 @@
 import React, { useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { ChevronRight, Send, Cpu } from 'lucide-react';
+import { ChevronRight, Send, Cpu, FileText } from 'lucide-react';
 import QuoteModal from './QuoteModal';
 import { resolveImageUrl } from '@/lib/api';
+import { getVerifiedDocumentInfo } from '@/lib/datasheetVerification';
 
 export default function ProductCard({
   product,
@@ -40,6 +41,8 @@ export default function ProductCard({
 
   const altText = `${product.brand ? `${product.brand} ` : ''}${product.name || product.code || 'Compressor'}`.trim();
 
+  const docInfo = getVerifiedDocumentInfo(product);
+
   const specRows = product.keySpecs || [
     { label: 'Capacity',    value: product.coolingCapacity || product.displacement },
     { label: 'Electrical',  value: product.voltage },
@@ -49,17 +52,17 @@ export default function ProductCard({
   return (
     <>
       <article
-        className={`group flex flex-col h-full bg-white border border-stone-200 rounded-xl hover:border-slate-400 hover:shadow-sm transition-all duration-200 text-slate-900 overflow-hidden ${className}`}
+        className={`group flex flex-col h-full bg-white border border-slate-200/90 rounded-xl hover:border-[#0E4B75]/45 hover:shadow-md transition-all duration-200 text-[#0F172A] overflow-hidden ${className}`}
       >
         {/* ── 1. HEADER BAR: BRAND & STATUS BADGE ── */}
-        <div className="px-3.5 sm:px-4 py-2.5 bg-[#FAF9F6] border-b border-stone-200 flex items-center justify-between gap-2 text-xs">
-          <span className="font-bold text-slate-900 tracking-tight text-xs shrink-0">
+        <div className="px-3.5 sm:px-4 py-2.5 bg-[#FAF9F6] border-b border-slate-200/80 flex items-center justify-between gap-2 text-xs">
+          <span className="font-mono font-bold text-[#0A1E36] tracking-tight text-xs shrink-0">
             {product.brand || 'INDUSTRIAL'}
           </span>
 
-          <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-slate-700 bg-white border border-stone-200 px-2 py-0.5 rounded shadow-2xs whitespace-nowrap">
+          <span className="inline-flex items-center gap-1.5 font-mono text-[10px] font-semibold text-slate-700 bg-white border border-slate-200 px-2 py-0.5 rounded shadow-2xs truncate max-w-[65%]">
             <span className="w-1.5 h-1.5 rounded-full bg-[#0E4B75] shrink-0" />
-            <span>{product.verificationStatus || 'Sourcing Reference'}</span>
+            <span className="truncate">{product.verificationStatus || 'Sourcing Reference'}</span>
           </span>
         </div>
 
@@ -147,11 +150,27 @@ export default function ProductCard({
             </div>
           )}
 
+          {/* ── 4B. VERIFIED DOCUMENT STATUS ── */}
+          <div className="pt-1">
+            <span
+              className={`inline-flex items-center gap-1.5 font-mono text-[10px] font-medium px-2 py-0.5 rounded border ${
+                docInfo.type === 'exact-model'
+                  ? 'text-[#15803D] bg-[#F0FDF4] border-emerald-200'
+                  : docInfo.type === 'family-catalogue'
+                  ? 'text-[#0E4B75] bg-sky-50 border-sky-200'
+                  : 'text-slate-600 bg-slate-50 border-slate-200'
+              }`}
+            >
+              <FileText size={11} className="shrink-0" />
+              <span>{docInfo.shortBadgeLabel}</span>
+            </span>
+          </div>
+
           {/* ── 5. CARD ACTIONS ── */}
-          <div className="pt-3 border-t border-stone-200 grid grid-cols-2 gap-2 mt-auto">
+          <div className="pt-3 border-t border-slate-200/80 grid grid-cols-2 gap-2 mt-auto">
             <Link
               href={`/products/${product.id}`}
-              className="min-h-[42px] px-3 py-2 bg-stone-100 hover:bg-stone-200 text-slate-800 rounded-lg text-xs font-semibold flex items-center justify-center gap-1 transition-colors text-center"
+              className="min-h-[42px] px-3 py-2 bg-white border border-slate-300 hover:border-[#0E4B75] hover:bg-slate-50 text-[#0A1E36] rounded-md text-xs font-semibold flex items-center justify-center gap-1 transition-colors text-center"
             >
               <span>View Details</span>
               <ChevronRight size={14} className="shrink-0 text-slate-500" />
@@ -160,7 +179,7 @@ export default function ProductCard({
             <button
               type="button"
               onClick={handleQuote}
-              className="min-h-[42px] px-3 py-2 bg-[#0E4B75] hover:bg-[#093757] text-white rounded-lg text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors cursor-pointer text-center shadow-2xs"
+              className="min-h-[42px] px-3 py-2 bg-[#0E4B75] hover:bg-[#093757] text-white rounded-md text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors cursor-pointer text-center shadow-2xs"
             >
               <Send size={13} className="shrink-0" />
               <span>Enquire</span>

@@ -127,15 +127,18 @@ export default function ProductCatalogView({
     { id: 'VRF / DC Inverter',       label: 'VRF / Inverter' },
   ];
 
-  // ----- Dynamically extract brands (sorted alphabetically) -----
-  const brands = useMemo(() => {
-    const set = new Set();
+  // ----- Dynamically extract brands + counts (sorted alphabetically) -----
+  const { brands, brandCounts } = useMemo(() => {
+    const counts = {};
     products.forEach((p) => {
       if (p.brand && !p.brand.startsWith('Generic') && p.brand !== 'Multi-Brand') {
-        set.add(p.brand);
+        counts[p.brand] = (counts[p.brand] || 0) + 1;
       }
     });
-    return ['All', ...Array.from(set).sort()];
+    return {
+      brands: ['All', ...Object.keys(counts).sort()],
+      brandCounts: counts,
+    };
   }, [products]);
 
   // ----- Full filtered list (all pages combined) -----
@@ -286,9 +289,9 @@ export default function ProductCatalogView({
               className="w-full min-h-[44px] px-3.5 py-2.5 bg-stone-50 border border-stone-300 rounded-lg text-sm text-slate-800 font-medium focus:outline-none focus:bg-white focus:border-[#0E4B75] focus:ring-2 focus:ring-[#0E4B75]/20 cursor-pointer transition-all"
               aria-label="Filter by manufacturer brand"
             >
-              <option value="All">All Manufacturers ({products.length} models)</option>
+              <option value="All">All Manufacturers ({products.length} {products.length === 1 ? 'model' : 'models'})</option>
               {brands.filter(b => b !== 'All').map((brand) => (
-                <option key={brand} value={brand}>{brand}</option>
+                <option key={brand} value={brand}>{brand} ({brandCounts[brand] || 0})</option>
               ))}
             </select>
           </div>

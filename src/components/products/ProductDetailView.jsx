@@ -24,6 +24,7 @@ import {
 } from 'lucide-react';
 import QuoteModal from '../ui/QuoteModal';
 import { resolveImageUrl } from '@/lib/api';
+import { getVerifiedDocumentInfo } from '@/lib/datasheetVerification';
 import { gsap, ScrollTrigger } from '@/lib/gsap';
 import { COMPANY_DETAILS } from '@/constants/company';
 
@@ -224,48 +225,7 @@ export default function ProductDetailView({
         };
       });
 
-      // Mobile Pinning (< 1024px)
-      mm.add('(max-width: 1023px)', () => {
-        if (
-          !mobileStageWrapperRef.current ||
-          !mobilePinnedStageRef.current ||
-          !mobileDetailsRegionRef.current ||
-          !mobileDetailsContentRef.current
-        ) {
-          return;
-        }
-
-        const stageWrapper = mobileStageWrapperRef.current;
-        const pinnedStage = mobilePinnedStageRef.current;
-        const region = mobileDetailsRegionRef.current;
-        const content = mobileDetailsContentRef.current;
-
-        const getMaxScroll = () => {
-          if (!content || !region) return 0;
-          return Math.max(0, content.scrollHeight - region.clientHeight);
-        };
-
-        const tween = gsap.to(content, {
-          y: () => -getMaxScroll(),
-          ease: 'none',
-          scrollTrigger: {
-            trigger: stageWrapper,
-            start: 'top 64px',
-            end: () => `+=${Math.max(150, getMaxScroll())}`,
-            pin: pinnedStage,
-            pinSpacing: true,
-            scrub: 0.35,
-            anticipatePin: 1,
-            invalidateOnRefresh: true,
-          },
-        });
-
-        return () => {
-          if (tween.scrollTrigger) tween.scrollTrigger.kill();
-          tween.kill();
-          gsap.set(content, { clearProps: 'transform' });
-        };
-      });
+      // Mobile flows naturally with native touch scrolling (no pinned scroll hijacking)
     });
 
     return () => {
@@ -290,59 +250,22 @@ export default function ProductDetailView({
   }, [selectedImgIdx, currentImage]);
 
   // ── STRICT PRODUCT-SPECIFIC DATASHEET VERIFICATION ──
-  // Associates a datasheet only when the brand and model code affirmatively match.
-  // Never falls back to a global default or shared PDF.
+  // Uses the shared verification helper so card badges, homepage documentation,
+  // and product detail pages never display contradictory availability.
   const verifiedDatasheet = useMemo(() => {
-    if (!product || !product.datasheet || typeof product.datasheet !== 'object') {
+    const docInfo = getVerifiedDocumentInfo(product);
+    if (!docInfo.hasDocument || !docInfo.url) {
       return null;
     }
-    const ds = product.datasheet;
-    if (!ds.url || typeof ds.url !== 'string' || !ds.url.trim()) {
-      return null;
-    }
-
-    const prodCode = String(product.code || product.modelNumber || '').toUpperCase().trim();
-    const prodCatalog = String(product.catalogCode || '').toUpperCase().trim();
-    const prodBrand = String(product.brand || '').toUpperCase().trim();
-
-    const dsModel = String(ds.model || '').toUpperCase().trim();
-    const dsOemCode = String(ds.oemModelCode || '').toUpperCase().trim();
-    const dsFilename = String(ds.filename || '').toUpperCase().trim();
-    const dsManufacturer = String(ds.manufacturer || ds.brand || '').toUpperCase().trim();
-
-    // Verify manufacturer brand match if present
-    if (dsManufacturer && prodBrand) {
-      const brandMatches = dsManufacturer.includes(prodBrand) || prodBrand.includes(dsManufacturer);
-      if (!brandMatches) {
-        return null;
-      }
-    }
-
-    // Verify model correspondence
-    const cleanProdCode = prodCode.replace(/[^A-Z0-9]/g, '');
-    const cleanDsModel = dsModel.replace(/[^A-Z0-9]/g, '');
-    const cleanDsOem = dsOemCode.replace(/[^A-Z0-9]/g, '');
-    const cleanDsFilename = dsFilename.replace(/[^A-Z0-9]/g, '');
-    const cleanCatalog = prodCatalog.replace(/[^A-Z0-9]/g, '');
-
-    const modelMatches =
-      (cleanProdCode && (cleanDsModel.includes(cleanProdCode) || cleanDsOem.includes(cleanProdCode) || cleanDsFilename.includes(cleanProdCode))) ||
-      (cleanDsModel && cleanProdCode.includes(cleanDsModel)) ||
-      (cleanCatalog && (cleanDsModel.includes(cleanCatalog) || cleanDsOem.includes(cleanCatalog) || cleanDsFilename.includes(cleanCatalog)));
-
-    if (!modelMatches) {
-      return null;
-    }
-
     return {
-      url: ds.url.trim(),
-      filename: ds.filename || `${prodCode || 'Product'}-Datasheet.pdf`,
-      title: ds.displayName || ds.title || (ds.isCatalogue ? 'Highly Rotary Compressor Catalogue' : 'Official Manufacturer Datasheet'),
-      size: ds.size || 'PDF Document',
-      manufacturer: ds.manufacturer || (prodBrand ? `${prodBrand} Climate Solutions` : 'Manufacturer Technical Documentation'),
-      model: ds.oemModelCode || ds.model || prodCode,
-      verifiedAt: ds.verifiedAt,
-      isCatalogue: Boolean(ds.isCatalogue),
+      url: docInfo.url,
+      filename: docInfo.filename,
+      title: docInfo.title,
+      size: docInfo.size || 'PDF Document',
+      manufacturer: docInfo.manufacturer || product?.brand || 'Manufacturer',
+      model: docInfo.model || product?.code || product?.modelNumber || '',
+      isCatalogue: docInfo.isCatalogue,
+      hasExactDatasheet: docInfo.hasExactDatasheet,
     };
   }, [product]);
 
@@ -1081,7 +1004,7 @@ export default function ProductDetailView({
 
             <div
               ref={mobilePinnedStageRef}
-              className="w-full flex flex-col bg-[#F8FAFC] rounded-2xl border border-slate-200 shadow-xs overflow-hidden gsap-mobile-stage"
+              className="w-full flex flex-col bg-[#F8FAFC] rounded-xl border border-slate-200 shadow-xs overflow-hidden"
             >
               {/* 3A. Compact Visual Stage */}
               <div
@@ -1166,7 +1089,7 @@ export default function ProductDetailView({
               {/* 3B. Dedicated Details Region */}
               <div
                 ref={mobileDetailsRegionRef}
-                className="flex-1 w-full relative bg-[#F8FAFC] gsap-mobile-region"
+                className="flex-1 w-full relative bg-[#F8FAFC]"
               >
                 <div
                   ref={mobileDetailsContentRef}
