@@ -293,11 +293,21 @@ export default function ProductDetailView({
   // Associates a datasheet only when the brand and model code affirmatively match.
   // Never falls back to a global default or shared PDF.
   const verifiedDatasheet = useMemo(() => {
-    if (!product || !product.datasheet || typeof product.datasheet !== 'object') {
+    if (!product) {
       return null;
     }
-    const ds = product.datasheet;
-    if (!ds.url || typeof ds.url !== 'string' || !ds.url.trim()) {
+    const ds = (product.datasheet && typeof product.datasheet === 'object')
+      ? product.datasheet
+      : (product.pdfUrl && typeof product.pdfUrl === 'string' && product.pdfUrl.trim())
+        ? {
+            url: product.pdfUrl.trim(),
+            title: product.pdfTitle || 'Official Manufacturer Datasheet',
+            filename: product.pdfUrl.split('/').pop(),
+            model: product.code || product.modelNumber || '',
+            manufacturer: product.brand || '',
+          }
+        : null;
+    if (!ds || !ds.url || typeof ds.url !== 'string' || !ds.url.trim()) {
       return null;
     }
 
