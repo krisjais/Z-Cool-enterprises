@@ -144,17 +144,40 @@ export default function ProductCatalogView({
   // ----- Full filtered list (all pages combined) -----
   const filteredProducts = useMemo(() => {
     const q = searchTerm.trim().toLowerCase();
+    const tokens = q ? q.split(/\s+/).filter(Boolean) : [];
 
     const filtered = products.filter((product) => {
-      const matchesSearch =
-        !q ||
-        product.name?.toLowerCase().includes(q) ||
-        product.code?.toLowerCase().includes(q) ||
-        product.catalogCode?.toLowerCase().includes(q) ||
-        product.brand?.toLowerCase().includes(q) ||
-        product.application?.toLowerCase().includes(q) ||
-        product.refrigerant?.toLowerCase().includes(q) ||
-        product.legacyTitle?.toLowerCase().includes(q);
+      let matchesSearch = true;
+      if (tokens.length > 0) {
+        const haystack = [
+          product.name,
+          product.code,
+          product.modelNumber,
+          product.catalogCode,
+          product.brand,
+          product.category,
+          product.type,
+          product.application,
+          product.refrigerant,
+          product.legacyTitle,
+          product.shortDescription,
+          product.description,
+        ]
+          .filter(Boolean)
+          .join(' ')
+          .toLowerCase();
+        const normalizedHaystack = haystack.replace(/[-/]+/g, ' ');
+        const compactHaystack = haystack.replace(/[\s-]+/g, '');
+
+        matchesSearch = tokens.every((tok) => {
+          const cleanTok = tok.replace(/[-/]+/g, '');
+          return (
+            haystack.includes(tok) ||
+            normalizedHaystack.includes(tok) ||
+            (cleanTok.length >= 2 && compactHaystack.includes(cleanTok))
+          );
+        });
+      }
 
       const matchesCategory =
         selectedCategory === 'All' ||
