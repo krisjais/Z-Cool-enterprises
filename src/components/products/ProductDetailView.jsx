@@ -37,6 +37,7 @@ export default function ProductDetailView({
   const [isQuoteOpen, setIsQuoteOpen] = useState(false);
   const [isFullscreenOpen, setIsFullscreenOpen] = useState(false);
   const [fullscreenImgIdx, setFullscreenImgIdx] = useState(0);
+  const [isPdfModalOpen, setIsPdfModalOpen] = useState(false);
   const [openAccordions, setOpenAccordions] = useState({
     '01': true,
     '02': true,
@@ -166,6 +167,10 @@ export default function ProductDetailView({
   // Fullscreen keyboard navigation
   useEffect(() => {
     const handleKeyDown = (e) => {
+      if (isPdfModalOpen && e.key === 'Escape') {
+        setIsPdfModalOpen(false);
+        return;
+      }
       if (!isFullscreenOpen) return;
       if (e.key === 'Escape') {
         setIsFullscreenOpen(false);
@@ -178,11 +183,11 @@ export default function ProductDetailView({
 
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [isFullscreenOpen, images.length]);
+  }, [isFullscreenOpen, isPdfModalOpen, images.length]);
 
   // Lock body scroll when fullscreen modal is open
   useEffect(() => {
-    if (isFullscreenOpen) {
+    if (isFullscreenOpen || isPdfModalOpen) {
       document.body.style.overflow = 'hidden';
     } else {
       document.body.style.overflow = '';
@@ -190,7 +195,7 @@ export default function ProductDetailView({
     return () => {
       document.body.style.overflow = '';
     };
-  }, [isFullscreenOpen]);
+  }, [isFullscreenOpen, isPdfModalOpen]);
 
   // ── GSAP SCROLLTRIGGER STICKY EXPERIENCES (DESKTOP & MOBILE) ──
   useEffect(() => {
@@ -534,6 +539,18 @@ export default function ProductDetailView({
                           <Eye size={13} className="text-[#0E4B75]" />
                           <span>Inspect Photo</span>
                         </button>
+
+                        {verifiedDatasheet && (
+                          <button
+                            type="button"
+                            onClick={() => setIsPdfModalOpen(true)}
+                            className="absolute bottom-3 left-3 z-10 text-[11px] font-semibold bg-[#0E4B75] hover:bg-[#093757] text-white px-3 py-1.5 rounded-lg shadow-xs flex items-center gap-1.5 cursor-pointer transition-colors"
+                            aria-label="View product datasheet PDF"
+                          >
+                            <FileText size={13} />
+                            <span>Datasheet PDF</span>
+                          </button>
+                        )}
                       </>
                     ) : (
                       <div className="w-full py-12 px-6 flex flex-col items-center justify-center text-center bg-slate-50 rounded-lg border-2 border-dashed border-slate-300">
@@ -655,6 +672,27 @@ export default function ProductDetailView({
                     </span>
                   )}
                 </div>
+
+                {verifiedDatasheet && (
+                  <div className="flex flex-wrap items-center gap-2.5 pt-1">
+                    <button
+                      type="button"
+                      onClick={() => setIsPdfModalOpen(true)}
+                      className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#0E4B75] hover:bg-[#093757] text-white text-xs font-semibold shadow-xs transition-colors cursor-pointer"
+                    >
+                      <FileText size={14} />
+                      <span>View Technical Datasheet (PDF)</span>
+                    </button>
+                    <a
+                      href={verifiedDatasheet.url}
+                      download={verifiedDatasheet.filename}
+                      className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white hover:bg-slate-50 border border-slate-300 text-slate-700 text-xs font-semibold transition-colors cursor-pointer"
+                    >
+                      <Download size={14} className="text-[#0E4B75]" />
+                      <span>Download PDF</span>
+                    </a>
+                  </div>
+                )}
 
                 <p className="text-slate-600 text-sm leading-relaxed pt-1">
                   {product.shortDescription || product.description}
@@ -1425,6 +1463,76 @@ export default function ProductDetailView({
         onClose={() => setIsQuoteOpen(false)}
         initialProduct={product}
       />
+
+      {/* ══════════════════════════════════════════════════════════════
+          IN-PAGE PRODUCT DATASHEET PDF VIEWER MODAL
+         ══════════════════════════════════════════════════════════════ */}
+      {isPdfModalOpen && verifiedDatasheet && (
+        <div
+          className="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Product Technical Datasheet PDF"
+          onClick={() => setIsPdfModalOpen(false)}
+        >
+          <div
+            className="bg-white w-full max-w-5xl h-[88vh] rounded-2xl shadow-2xl border border-slate-200 flex flex-col overflow-hidden"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="px-4 sm:px-6 py-3.5 border-b border-slate-200 bg-slate-50 flex items-center justify-between gap-3">
+              <div className="flex items-center gap-2.5 min-w-0">
+                <div className="w-8 h-8 rounded-lg bg-blue-100 text-[#0E4B75] flex items-center justify-center shrink-0">
+                  <FileText size={16} />
+                </div>
+                <div className="min-w-0">
+                  <h3 className="text-xs sm:text-sm font-bold text-slate-900 truncate">
+                    {verifiedDatasheet.title || product.name}
+                  </h3>
+                  <p className="text-[11px] font-mono text-slate-500 truncate">
+                    {verifiedDatasheet.filename}
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex items-center gap-2 shrink-0">
+                <a
+                  href={verifiedDatasheet.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white hover:bg-slate-100 border border-slate-300 text-slate-700 text-xs font-semibold transition-colors"
+                >
+                  <ExternalLink size={13} />
+                  <span>Open Tab</span>
+                </a>
+                <a
+                  href={verifiedDatasheet.url}
+                  download={verifiedDatasheet.filename}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#0E4B75] hover:bg-[#093757] text-white text-xs font-semibold transition-colors"
+                >
+                  <Download size={13} />
+                  <span>Download</span>
+                </a>
+                <button
+                  type="button"
+                  onClick={() => setIsPdfModalOpen(false)}
+                  className="p-1.5 rounded-lg text-slate-500 hover:text-slate-900 hover:bg-slate-200/70 transition-colors cursor-pointer"
+                  aria-label="Close PDF viewer"
+                >
+                  <X size={18} />
+                </button>
+              </div>
+            </div>
+
+            <div className="flex-1 bg-slate-100 relative">
+              <iframe
+                src={verifiedDatasheet.url}
+                title={verifiedDatasheet.title || 'Product Technical Datasheet'}
+                className="w-full h-full border-0"
+              />
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
