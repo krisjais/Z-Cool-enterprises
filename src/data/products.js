@@ -890,8 +890,9 @@ export const PRODUCTS_CATALOG = [
     ],
     "datasheet": {
       "available": true,
-      "filename": "Copeland-ZR108KC-TFD-Datasheet.pdf",
-      "url": "/datasheets/Copeland-ZR108KC-TFD-Datasheet.pdf",
+      "filename": "copeland-zr108-datasheet.pdf",
+      "url": "/datasheets/copeland-zr108-datasheet.pdf",
+      "sourceUrl": "https://copeland.thainair.com/Scroll/ZR108KCE-TFD.pdf",
       "status": "OFFICIAL OEM TECHNICAL DATASHEET VERIFIED",
       "verificationDetails": "Verified against official Copeland Online Product Information (OPI) technical tables for model ZR108KC-TFD."
     },
@@ -972,8 +973,9 @@ export const PRODUCTS_CATALOG = [
     ],
     "datasheet": {
       "available": true,
-      "filename": "Copeland-ZR125KC-TFD-Datasheet.pdf",
-      "url": "/datasheets/Copeland-ZR125KC-TFD-Datasheet.pdf",
+      "filename": "copeland-zr125-datasheet.pdf",
+      "url": "/datasheets/copeland-zr125-datasheet.pdf",
+      "sourceUrl": "https://5.imimg.com/data5/SELLER/Doc/2025/2/490081485/FR/WD/YJ/20642412/zr-125-emerson-copeland-compressor.pdf",
       "status": "OFFICIAL OEM TECHNICAL DATASHEET VERIFIED",
       "verificationDetails": "Verified against official Copeland Online Product Information (OPI) technical tables for model ZR125KC-TFD."
     },
@@ -1218,8 +1220,9 @@ export const PRODUCTS_CATALOG = [
     ],
     "datasheet": {
       "available": true,
-      "filename": "Copeland-ZR190KC-TFD-Datasheet.pdf",
-      "url": "/datasheets/Copeland-ZR190KC-TFD-Datasheet.pdf",
+      "filename": "copeland-zr190kce-datasheet.pdf",
+      "url": "/datasheets/copeland-zr190kce-datasheet.pdf",
+      "sourceUrl": "https://dir.indiamart.com/ (user-provided local download: copeland-zr-190-scroll-compressor.pdf)",
       "status": "OFFICIAL OEM TECHNICAL DATASHEET VERIFIED",
       "verificationDetails": "Verified against official Copeland Online Product Information (OPI) technical tables for model ZR190KC-TFD."
     },
@@ -1300,8 +1303,9 @@ export const PRODUCTS_CATALOG = [
     ],
     "datasheet": {
       "available": true,
-      "filename": "Copeland-ZR250KC-TWD-Datasheet.pdf",
-      "url": "/datasheets/Copeland-ZR250KC-TWD-Datasheet.pdf",
+      "filename": "copeland-zr250-datasheet.pdf",
+      "url": "/datasheets/copeland-zr250-datasheet.pdf",
+      "sourceUrl": "https://www.alfaco.cz/en/copeland-1/1816/documents/ZR250KCE-TWD_R407C_data_sheet.pdf",
       "status": "OFFICIAL OEM TECHNICAL DATASHEET VERIFIED",
       "verificationDetails": "Verified against official Copeland Online Product Information (OPI) technical tables for model ZR250KC-TWD."
     },
@@ -2042,8 +2046,9 @@ export const PRODUCTS_CATALOG = [
     ],
     "datasheet": {
       "available": true,
-      "filename": "Danfoss-SM120S4VC-Datasheet.pdf",
-      "url": "/datasheets/Danfoss-SM120S4VC-Datasheet.pdf",
+      "filename": "danfoss-sm120-datasheet.pdf",
+      "url": "/datasheets/danfoss-sm120-datasheet.pdf",
+      "sourceUrl": "https://5.imimg.com/data5/SELLER/Doc/2022/10/VB/GS/SV/63236380/danfoss-scroll-compressor-sm120.pdf",
       "status": "OFFICIAL OEM TECHNICAL DATASHEET VERIFIED",
       "verificationDetails": "Verified against official Danfoss Coolselector 2 engineering specifications for model SM120S4VC (OEM: SM120-4VI)."
     },
@@ -2698,8 +2703,9 @@ export const PRODUCTS_CATALOG = [
     ],
     "datasheet": {
       "available": true,
-      "filename": "Danfoss-MT22JC4AVE-Datasheet.pdf",
-      "url": "/datasheets/Danfoss-MT22JC4AVE-Datasheet.pdf",
+      "filename": "danfoss-mt22-datasheet.pdf",
+      "url": "/datasheets/danfoss-mt22-datasheet.pdf",
+      "sourceUrl": "https://www.saginomiya.co.jp/sanki/products/circuit/MT-MTZ.pdf",
       "status": "OFFICIAL OEM TECHNICAL DATASHEET VERIFIED",
       "verificationDetails": "Verified against official Danfoss Coolselector 2 engineering specifications for model MT22JC4AVE (OEM: MT22-4VI)."
     },
@@ -2944,8 +2950,9 @@ export const PRODUCTS_CATALOG = [
     ],
     "datasheet": {
       "available": true,
-      "filename": "Danfoss-MTZ64HM4CVE-Datasheet.pdf",
-      "url": "/datasheets/Danfoss-MTZ64HM4CVE-Datasheet.pdf",
+      "filename": "danfoss-mtz64-datasheet.pdf",
+      "url": "/datasheets/danfoss-mtz64-datasheet.pdf",
+      "sourceUrl": "http://5.imimg.com/data5/ANDROID/Doc/2026/4/598564857/BH/AN/AV/14792755/459fabaa-ad84-48dd-8bdf-03a84cb3fbbe-pdf.pdf",
       "status": "OFFICIAL OEM TECHNICAL DATASHEET VERIFIED",
       "verificationDetails": "Verified against official Danfoss Coolselector 2 engineering specifications for model MTZ64HM4CVE (OEM: MTZ64-4VI)."
     },
@@ -5322,8 +5329,9 @@ export const PRODUCTS_CATALOG = [
     ],
     "datasheet": {
       "available": true,
-      "filename": "Bitzer-4CES-9Y-Datasheet.pdf",
-      "url": "/datasheets/Bitzer-4CES-9Y-Datasheet.pdf",
+      "filename": "bitzer-4ces-datasheet.pdf",
+      "url": "/datasheets/bitzer-4ces-datasheet.pdf",
+      "sourceUrl": "https://www.gradius-remanufacturing.com/assets/files/FR_FT_4CES-9Y.pdf",
       "status": "OFFICIAL OEM TECHNICAL DATASHEET VERIFIED",
       "verificationDetails": "Verified against official Bitzer Software 6.18 documentation for Ecoline model 4CES-9Y."
     },
@@ -7786,6 +7794,7 @@ export const PRODUCTS_CATALOG = [
       "available": true,
       "filename": "Mitsubishi-TNB306FPNMT-Datasheet.pdf",
       "url": "/datasheets/Mitsubishi-TNB306FPNMT-Datasheet.pdf",
+      "sourceUrl": "https://5.imimg.com/data5/SELLER/Doc/2025/3/498138204/PN/NY/KG/20642412/hitachi-rotary-compressor.pdf",
       "status": "OFFICIAL OEM TECHNICAL DATASHEET VERIFIED",
       "verificationDetails": "Verified against official Mitsubishi Electric / Siam Compressor Industry (SCI) technical catalogue for model TNB306FPNMT."
     },
