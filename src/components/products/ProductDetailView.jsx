@@ -762,6 +762,28 @@ export default function ProductDetailView({
                   <Camera size={14} className="text-[#0E4B75]" />
                   <span>Upload Physical Nameplate Photo for Displacement Match</span>
                 </button>
+
+                {verifiedDatasheet && (
+                  <div className="grid grid-cols-2 gap-3">
+                    <a
+                      href={verifiedDatasheet.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="w-full min-h-[42px] px-4 py-2 rounded-xl bg-blue-50/70 hover:bg-blue-100 border border-blue-200 text-[#0E4B75] text-xs font-semibold flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                    >
+                      <FileText size={14} />
+                      <span>View Product PDF</span>
+                    </a>
+                    <a
+                      href={verifiedDatasheet.url}
+                      download={verifiedDatasheet.filename}
+                      className="w-full min-h-[42px] px-4 py-2 rounded-xl bg-white hover:bg-slate-50 border border-slate-300 text-slate-700 text-xs font-semibold flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                    >
+                      <Download size={14} className="text-[#0E4B75]" />
+                      <span>Download PDF</span>
+                    </a>
+                  </div>
+                )}
               </div>
 
               {/* Dedicated Official Manufacturer Datasheet Card (Desktop) */}
