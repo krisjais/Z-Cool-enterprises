@@ -89,6 +89,26 @@ export function getVerifiedDocumentInfo(product) {
     };
   }
 
+  // 1b. Verified OEM/IndiaMART PDFs attached via pdfUrl or datasheet.sourceUrl
+  const verifiedUrl = String(product.pdfUrl || (product.datasheet?.sourceUrl ? product.datasheet?.url : '') || '').trim();
+  if (verifiedUrl && verifiedUrl.toLowerCase().endsWith('.pdf')) {
+    const filename = product.datasheet?.filename || verifiedUrl.split('/').pop() || 'Datasheet.pdf';
+    return {
+      type: 'exact-model',
+      hasDocument: true,
+      hasExactDatasheet: true,
+      isCatalogue: false,
+      badgeLabel: 'Exact-Model OEM Datasheet Available',
+      shortBadgeLabel: 'Exact-Model OEM PDF',
+      title: product.pdfTitle || product.datasheet?.title || `${product.brand || ''} ${product.modelNumber || product.code || ''} Technical Datasheet`.trim(),
+      url: verifiedUrl,
+      filename,
+      manufacturer: product.datasheet?.manufacturer || product.brand || 'OEM Technical Documentation',
+      model: product.datasheet?.model || product.modelNumber || product.code || '',
+      size: product.datasheet?.size || 'PDF Document',
+    };
+  }
+
   // 2. Distinguish Highly product-family catalogue from an exact-model datasheet
   const category = String(product.category || '').toLowerCase();
   if (brand === 'highly' && category.includes('rotary')) {

@@ -645,6 +645,7 @@ export const PRODUCTS_CATALOG = [
       "available": true,
       "filename": "Copeland-ZR72KC-TFD-Datasheet.pdf",
       "url": "/datasheets/Copeland-ZR72KC-TFD-Datasheet.pdf",
+      "sourceUrl": "http://5.imimg.com/data5/SELLER/Doc/2021/12/RR/SW/FP/77861060/emerson-copeland-compressor.pdf",
       "status": "OFFICIAL OEM TECHNICAL DATASHEET VERIFIED",
       "verificationDetails": "Verified against official Copeland Online Product Information (OPI) technical tables for model ZR72KC-TFD."
     },
