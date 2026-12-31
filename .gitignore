@@ -40,6 +40,25 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-# scratch & automation test profiles
+# scratch, screenshots, temp & automation test profiles
 /scratch
+/screenshots
+/legacy-product-recovery
+screenshot.png
+*.log
+*.tmp
+*.bak
+
+# generated reports, audits, manifests & staging files
+/*_REPORT.md
+/*_AUDIT.md
+/*_VERIFICATION.md
+/*_CHECKLIST.md
+/*_REGISTER.md
+/*_PLAN.md
+/*_REVIEW.md
+/*_GATE.md
+/ZCOOL_*.md
+/LEGACY_PRODUCT_IMAGE_MAP.csv
+/product-import-staging.json
 
