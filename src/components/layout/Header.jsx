@@ -6,6 +6,7 @@ import { usePathname } from 'next/navigation';
 import { Menu, X, MessageSquare, Camera, ChevronRight, Phone, ArrowUpRight } from 'lucide-react';
 import QuoteModal from '../ui/QuoteModal';
 import { COMPANY_DETAILS } from '@/constants/company';
+import { useMagnetic } from '@/hooks/useMagnetic';
 
 export default function Header() {
   const [isOpen, setIsOpen] = useState(false);
@@ -14,6 +15,7 @@ export default function Header() {
   const pathname = usePathname();
   const menuBtnRef = useRef(null);
   const closeBtnRef = useRef(null);
+  const magneticCtaRef = useMagnetic(0.2);
 
   // Subtle elevation on scroll
   useEffect(() => {
@@ -74,10 +76,10 @@ export default function Header() {
   return (
     <>
       <header
-        className={`fixed top-0 left-0 w-full z-[995] h-16 transition-all duration-200 ${
+        className={`fixed top-0 left-0 w-full z-[995] transition-all duration-300 ${
           isScrolled
-            ? 'bg-white/95 backdrop-blur-md border-b border-slate-200/90 shadow-sm'
-            : 'bg-[#F8F8F6]/95 backdrop-blur-sm border-b border-slate-200/70'
+            ? 'h-14 sm:h-[60px] liquid-header-scrolled border-b border-slate-200/80'
+            : 'h-16 bg-[#F8F8F6]/95 backdrop-blur-sm border-b border-slate-200/70'
         }`}
       >
         <div className="max-w-7xl mx-auto px-3 min-[360px]:px-4 sm:px-6 lg:px-8 h-full flex items-center justify-between gap-2 min-[360px]:gap-3">
@@ -139,9 +141,10 @@ export default function Header() {
             </a>
 
             <button
+              ref={magneticCtaRef}
               type="button"
               onClick={() => setIsQuoteModalOpen(true)}
-              className="inline-flex items-center gap-1.5 min-h-[38px] px-4 py-2 rounded-md text-xs font-semibold uppercase tracking-wider bg-[#0E4B75] hover:bg-[#093757] text-white shadow-xs transition-colors cursor-pointer active:scale-[0.98]"
+              className="inline-flex items-center gap-1.5 min-h-[38px] px-4 py-2 rounded-md text-xs font-semibold uppercase tracking-wider bg-[#0E4B75] hover:bg-[#093757] text-white shadow-xs transition-colors cursor-pointer toggle-squash"
             >
               <Camera size={14} />
               <span>Request Quote</span>
@@ -162,7 +165,7 @@ export default function Header() {
             <button
               ref={menuBtnRef}
               type="button"
-              className="min-h-[40px] min-w-[40px] p-2 rounded-md border border-slate-200 text-[#0A1E36] bg-white hover:bg-slate-50 flex items-center justify-center transition-colors cursor-pointer active:scale-95"
+              className="min-h-[40px] min-w-[40px] p-2 rounded-md border border-slate-200 text-[#0A1E36] bg-white hover:bg-slate-50 flex items-center justify-center transition-colors cursor-pointer toggle-squash"
               onClick={() => setIsOpen((prev) => !prev)}
               aria-expanded={isOpen}
               aria-controls="mobile-navigation"
@@ -195,10 +198,10 @@ export default function Header() {
           }}
         />
 
-        {/* Slide-over Drawer Panel */}
+        {/* Slide-over Drawer Panel (Origin-aware from menu trigger) */}
         <div
-          className={`absolute top-0 right-0 h-[100dvh] w-full max-w-[360px] bg-[#F8F8F6] border-l border-slate-200 shadow-2xl flex flex-col justify-between transition-transform duration-250 ease-out ${
-            isOpen ? 'translate-x-0' : 'translate-x-full'
+          className={`absolute top-0 right-0 h-[100dvh] w-full max-w-[360px] bg-[#F8F8F6] border-l border-slate-200 shadow-2xl flex flex-col justify-between origin-top-right transition-all duration-250 ease-out ${
+            isOpen ? 'translate-x-0 scale-100 opacity-100' : 'translate-x-6 scale-95 opacity-0'
           }`}
         >
           {/* Drawer Top Bar */}

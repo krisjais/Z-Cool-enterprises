@@ -16,6 +16,7 @@ import {
 } from 'lucide-react';
 import ProductCard from '@/components/ui/ProductCard';
 import QuoteModal from '@/components/ui/QuoteModal';
+import HoldToConfirmButton from '@/components/ui/HoldToConfirmButton';
 import { COMPANY_DETAILS } from '@/constants/company';
 import { useDebounce } from '@/hooks/useDebounce';
 
@@ -73,6 +74,10 @@ export default function ProductCatalogView({
   const [currentPage,      setCurrentPage]      = useState(urlPage);
   const [isQuoteModalOpen, setIsQuoteModalOpen] = useState(false);
   const [quoteProduct,     setQuoteProduct]     = useState(null);
+  const [isSearchFocused,  setIsSearchFocused]  = useState(false);
+  const [pillStyle,        setPillStyle]        = useState({ left: 0, width: 0, top: 0, height: 0, ready: false });
+  const tabRefs = useRef({});
+  const tabContainerRef = useRef(null);
 
   // Sync local state when searchParams change externally (Back/Forward or external links)
   // Uses React's state-adjustment pattern during render instead of setState inside useEffect.
@@ -129,6 +134,26 @@ export default function ProductCatalogView({
       router.replace(nextUrl, { scroll: false });
     }
   }, [router, pathname, searchParams, currentPage, sortId, selectedCategory, selectedBrand, debouncedSearchTerm]);
+
+  // Track sliding category tab pill position (Tab pill glide)
+  useEffect(() => {
+    const updatePill = () => {
+      const activeEl = tabRefs.current[selectedCategory];
+      const container = tabContainerRef.current;
+      if (activeEl && container) {
+        setPillStyle({
+          left: activeEl.offsetLeft,
+          top: activeEl.offsetTop,
+          width: activeEl.offsetWidth,
+          height: activeEl.offsetHeight,
+          ready: true,
+        });
+      }
+    };
+    updatePill();
+    window.addEventListener('resize', updatePill);
+    return () => window.removeEventListener('resize', updatePill);
+  }, [selectedCategory]);
 
   // ----- Approved Primary Categories -----
   const categories = [
@@ -295,24 +320,26 @@ export default function ProductCatalogView({
       {/* ── 2. SEARCH & FILTER CONTROLS ── */}
       <div className="bg-white border border-stone-200 rounded-xl p-4 sm:p-5 shadow-xs space-y-4">
 
-        {/* Row 1: Search + Brand */}
+        {/* Row 1: Search (Search expand micro-interaction) + Brand */}
         <div className="grid grid-cols-1 sm:grid-cols-12 gap-3 items-center">
           {/* Search */}
-          <div className="sm:col-span-8 relative">
-            <Search size={18} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
+          <div className={`relative transition-all duration-300 ease-out ${isSearchFocused ? 'sm:col-span-9' : 'sm:col-span-8'}`}>
+            <Search size={18} className={`absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none transition-colors ${isSearchFocused ? 'text-[#0E4B75]' : 'text-slate-400'}`} />
             <input
               type="text"
               value={searchTerm}
+              onFocus={() => setIsSearchFocused(true)}
+              onBlur={() => setIsSearchFocused(false)}
               onChange={(e) => setSearchTerm(e.target.value)}
               placeholder="Search by model (e.g. ZR72, JT160), brand, or application…"
-              className="w-full min-h-[44px] pl-10 pr-9 py-2.5 bg-stone-50 border border-stone-300 rounded-lg text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:bg-white focus:border-[#0E4B75] focus:ring-2 focus:ring-[#0E4B75]/20 transition-all"
+              className={`w-full min-h-[44px] pl-10 pr-9 py-2.5 bg-stone-50 border rounded-lg text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:bg-white focus:border-[#0E4B75] focus:ring-2 focus:ring-[#0E4B75]/20 transition-all duration-300 ${isSearchFocused ? 'shadow-sm border-[#0E4B75]/70' : 'border-stone-300'}`}
               aria-label="Search products"
             />
             {searchTerm && (
               <button
                 type="button"
                 onClick={() => setSearchTerm('')}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 p-1"
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 p-1 cursor-pointer toggle-squash"
                 aria-label="Clear search text"
               >
                 <X size={16} />
@@ -321,7 +348,7 @@ export default function ProductCatalogView({
           </div>
 
           {/* Brand Filter */}
-          <div className="sm:col-span-4">
+          <div className={`transition-all duration-300 ease-out ${isSearchFocused ? 'sm:col-span-3' : 'sm:col-span-4'}`}>
             <select
               value={selectedBrand}
               onChange={(e) => {
@@ -348,13 +375,27 @@ export default function ProductCatalogView({
             Category:
           </span>
 
-          {/* Category pills */}
-          <div className="flex flex-wrap gap-2 flex-1 min-w-0">
+          {/* Category pills with sliding active pill (Tab pill glide + Toggle squash) */}
+          <div ref={tabContainerRef} className="relative flex flex-wrap gap-2 flex-1 min-w-0">
+            {pillStyle.ready && (
+              <span
+                aria-hidden="true"
+                className="absolute rounded-lg bg-[#0E4B75] shadow-2xs pointer-events-none transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
+                style={{
+                  transform: `translate3d(${pillStyle.left}px, ${pillStyle.top}px, 0)`,
+                  width: `${pillStyle.width}px`,
+                  height: `${pillStyle.height}px`,
+                }}
+              />
+            )}
             {categories.map((cat) => {
               const isSelected = selectedCategory === cat.id;
               return (
                 <button
                   key={cat.id}
+                  ref={(el) => {
+                    tabRefs.current[cat.id] = el;
+                  }}
                   type="button"
                   onClick={() => {
                     setSelectedCategory(cat.id);
@@ -362,10 +403,12 @@ export default function ProductCatalogView({
                     prevFilters.current = { ...prevFilters.current, selectedCategory: cat.id };
                     updateUrl({ category: cat.id === 'All' ? '' : cat.id, page: 1 });
                   }}
-                  className={`min-h-[38px] px-3 sm:px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer whitespace-nowrap ${
+                  className={`relative z-10 min-h-[38px] px-3 sm:px-3.5 py-1.5 rounded-lg text-xs font-semibold cursor-pointer whitespace-nowrap toggle-squash ${
                     isSelected
-                      ? 'bg-[#0E4B75] text-white shadow-2xs'
-                      : 'bg-stone-100 hover:bg-stone-200 text-slate-700'
+                      ? pillStyle.ready
+                        ? 'text-white'
+                        : 'bg-[#0E4B75] text-white shadow-2xs'
+                      : 'bg-stone-100 hover:bg-stone-200/80 text-slate-700'
                   }`}
                 >
                   {cat.label}
@@ -395,17 +438,20 @@ export default function ProductCatalogView({
             </select>
           </div>
 
-          {/* Reset button */}
+          {/* Reset button (Hold to confirm) */}
           {hasActiveFilters && (
-            <button
-              type="button"
-              onClick={handleResetFilters}
-              className="min-h-[38px] px-3 py-1.5 rounded-lg text-xs font-semibold text-rose-700 hover:bg-rose-50 border border-rose-200 flex items-center gap-1.5 transition-colors cursor-pointer shrink-0"
+            <HoldToConfirmButton
+              onConfirm={handleResetFilters}
+              holdMs={750}
+              progressClassName="bg-rose-200/70"
+              aria-label="Hold to reset all filters"
+              title="Hold briefly to reset all filters"
+              className="min-h-[38px] px-3 py-1.5 rounded-lg text-xs font-semibold text-rose-700 bg-white hover:bg-rose-50 border border-rose-200 flex items-center gap-1.5 transition-colors cursor-pointer shrink-0"
             >
               <RotateCcw size={13} />
-              <span className="hidden sm:inline">Reset Filters</span>
-              <span className="sm:hidden">Reset</span>
-            </button>
+              <span className="hidden sm:inline">Hold to Reset</span>
+              <span className="sm:hidden">Hold Reset</span>
+            </HoldToConfirmButton>
           )}
         </div>
       </div>
@@ -440,7 +486,7 @@ export default function ProductCatalogView({
       {/* ── 4. PRODUCT GRID ── */}
       {pageProducts.length > 0 ? (
         <>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+          <div className="skeleton-handoff grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
             {pageProducts.map((product, index) => (
               <ProductCard
                 key={product.id}

@@ -64,7 +64,7 @@ export const PRODUCTS_CATALOG = [
       }
     },
     "images": [
-      "/products/airconditionercompressor-source/copeland/copeland-scroll-compressor-125x125-904a2005.webp",
+      "/products/airconditionercompressor-source/copeland/copeland-scroll-compressor-500x500-1b96f1d5.webp",
       "/products/airconditionercompressor-source/copeland/copeland-scroll-compressor-3-125x125-c43728d7.webp"
     ],
     "datasheet": {
@@ -475,7 +475,7 @@ export const PRODUCTS_CATALOG = [
     },
     "images": [
       "/products/airconditionercompressor-source/copeland/cr-22-emerson-reciprocating-compressor-1-500x500-c599b7d1.webp",
-      "/products/airconditionercompressor-source/copeland/cr30-2-ton-emerson-copeland-compressor-125x125-72d8cd9d.webp"
+      "/products/airconditionercompressor-source/copeland/cr30-2-ton-emerson-copeland-compressor-500x500-145cf2c9.webp"
     ],
     "datasheet": {
       "available": true,
@@ -556,8 +556,8 @@ export const PRODUCTS_CATALOG = [
       }
     },
     "images": [
-      "/products/airconditionercompressor-source/copeland/cr30-2-ton-emerson-copeland-compressor-125x125-72d8cd9d.webp",
-      "/products/airconditionercompressor-source/copeland/cr30-2-ton-emerson-copeland-compressor-125x125-b5b05488.webp"
+      "/products/airconditionercompressor-source/copeland/cr30-2-ton-emerson-copeland-compressor-500x500-145cf2c9.webp",
+      "/products/airconditionercompressor-source/copeland/cr30-2-ton-emerson-copeland-compressor-500x500-145cf2c9.webp"
     ],
     "datasheet": {
       "available": true,
@@ -638,7 +638,7 @@ export const PRODUCTS_CATALOG = [
       }
     },
     "images": [
-      "/products/airconditionercompressor-source/copeland/cr30-2-ton-emerson-copeland-compressor-125x125-b5b05488.webp",
+      "/products/airconditionercompressor-source/copeland/cr30-2-ton-emerson-copeland-compressor-500x500-145cf2c9.webp",
       "/products/airconditionercompressor-source/copeland/cr30-2-ton-emerson-copeland-compressor-500x500-145cf2c9.webp"
     ],
     "datasheet": {
@@ -1216,7 +1216,7 @@ export const PRODUCTS_CATALOG = [
     },
     "images": [
       "/products/airconditionercompressor-source/copeland/emerson-compressor-model-cr-42-k6m-tfm-3-500x500-0cc26be9.webp",
-      "/products/airconditionercompressor-source/copeland/emerson-copeland-compressor-kce-444-125x125-4cd5b171.webp"
+      "/products/airconditionercompressor-source/copeland/emerson-copeland-compressor-kce-444-500x500-64eceef2.webp"
     ],
     "datasheet": {
       "available": true,
@@ -1298,8 +1298,8 @@ export const PRODUCTS_CATALOG = [
       }
     },
     "images": [
-      "/products/airconditionercompressor-source/copeland/emerson-copeland-compressor-kce-444-125x125-4cd5b171.webp",
-      "/products/airconditionercompressor-source/copeland/emerson-copeland-compressor-kce-444-125x125-7698f474.webp"
+      "/products/airconditionercompressor-source/copeland/emerson-copeland-compressor-kce-444-500x500-64eceef2.webp",
+      "/products/airconditionercompressor-source/copeland/emerson-copeland-compressor-kce-444-500x500-64eceef2.webp"
     ],
     "datasheet": {
       "available": true,
@@ -1381,8 +1381,8 @@ export const PRODUCTS_CATALOG = [
       }
     },
     "images": [
-      "/products/airconditionercompressor-source/copeland/emerson-copeland-compressor-kce-444-125x125-7698f474.webp",
-      "/products/airconditionercompressor-source/copeland/emerson-copeland-compressor-kce-444-125x125-a6e10417.webp"
+      "/products/airconditionercompressor-source/copeland/emerson-copeland-compressor-kce-444-500x500-64eceef2.webp",
+      "/products/airconditionercompressor-source/copeland/emerson-copeland-compressor-kce-444-500x500-64eceef2.webp"
     ],
     "datasheet": {
       "available": true,
@@ -1463,7 +1463,7 @@ export const PRODUCTS_CATALOG = [
       }
     },
     "images": [
-      "/products/airconditionercompressor-source/copeland/emerson-copeland-compressor-kce-444-125x125-a6e10417.webp",
+      "/products/airconditionercompressor-source/copeland/emerson-copeland-compressor-kce-444-500x500-64eceef2.webp",
       "/products/airconditionercompressor-source/copeland/emerson-copeland-compressor-kce-444-500x500-64eceef2.webp"
     ],
     "datasheet": {
@@ -1795,8 +1795,8 @@ export const PRODUCTS_CATALOG = [
       }
     },
     "images": [
-      "/products/airconditionercompressor-source/danfoss/danfoss-compressor-125x125-18e5a6ae.webp",
-      "/products/airconditionercompressor-source/danfoss/danfoss-compressor-125x125-2699dce9.webp"
+      "/products/airconditionercompressor-source/danfoss/danfoss-compressor-sm-110-500x500-07e09578.webp",
+      "/products/airconditionercompressor-source/danfoss/danfoss-compressor-sm-110-500x500-07e09578.webp"
     ],
     "datasheet": {
       "available": true,
@@ -1877,8 +1877,8 @@ export const PRODUCTS_CATALOG = [
       }
     },
     "images": [
-      "/products/airconditionercompressor-source/danfoss/danfoss-compressor-125x125-2699dce9.webp",
-      "/products/airconditionercompressor-source/danfoss/danfoss-compressor-125x125-e8afff1e.webp"
+      "/products/airconditionercompressor-source/danfoss/danfoss-compressor-sm-110-500x500-07e09578.webp",
+      "/products/airconditionercompressor-source/danfoss/danfoss-compressor-sm-110-500x500-07e09578.webp"
     ],
     "datasheet": {
       "available": true,
@@ -1959,8 +1959,8 @@ export const PRODUCTS_CATALOG = [
       }
     },
     "images": [
-      "/products/airconditionercompressor-source/danfoss/danfoss-compressor-125x125-e8afff1e.webp",
-      "/products/airconditionercompressor-source/danfoss/danfoss-compressor-125x125-eb996acd.webp"
+      "/products/airconditionercompressor-source/danfoss/danfoss-compressor-sm-110-500x500-07e09578.webp",
+      "/products/airconditionercompressor-source/danfoss/danfoss-compressor-sm-110-500x500-07e09578.webp"
     ],
     "datasheet": {
       "available": true,
@@ -2041,7 +2041,7 @@ export const PRODUCTS_CATALOG = [
       }
     },
     "images": [
-      "/products/airconditionercompressor-source/danfoss/danfoss-compressor-125x125-eb996acd.webp",
+      "/products/airconditionercompressor-source/danfoss/danfoss-compressor-sm-110-500x500-07e09578.webp",
       "/products/airconditionercompressor-source/danfoss/danfoss-compressor-mt22-125x125-02071536.webp"
     ],
     "datasheet": {
@@ -2453,7 +2453,7 @@ export const PRODUCTS_CATALOG = [
     },
     "images": [
       "/products/airconditionercompressor-source/danfoss/danfoss-compressor-sm-100-125x125-bde02532.webp",
-      "/products/airconditionercompressor-source/danfoss/danfoss-compressor-sm-110-125x125-22e4dda0.webp"
+      "/products/airconditionercompressor-source/danfoss/danfoss-compressor-sm-110-500x500-07e09578.webp"
     ],
     "datasheet": {
       "available": true,
@@ -2534,8 +2534,8 @@ export const PRODUCTS_CATALOG = [
       }
     },
     "images": [
-      "/products/airconditionercompressor-source/danfoss/danfoss-compressor-sm-110-125x125-22e4dda0.webp",
-      "/products/airconditionercompressor-source/danfoss/danfoss-compressor-sm-110-125x125-879dcab0.webp"
+      "/products/airconditionercompressor-source/danfoss/danfoss-compressor-sm-110-500x500-07e09578.webp",
+      "/products/airconditionercompressor-source/danfoss/danfoss-compressor-sm-110-500x500-07e09578.webp"
     ],
     "datasheet": {
       "available": true,
@@ -2616,8 +2616,8 @@ export const PRODUCTS_CATALOG = [
       }
     },
     "images": [
-      "/products/airconditionercompressor-source/danfoss/danfoss-compressor-sm-110-125x125-879dcab0.webp",
-      "/products/airconditionercompressor-source/danfoss/danfoss-compressor-sm-110-125x125-b176b200.webp"
+      "/products/airconditionercompressor-source/danfoss/danfoss-compressor-sm-110-500x500-07e09578.webp",
+      "/products/airconditionercompressor-source/danfoss/danfoss-compressor-sm-110-500x500-07e09578.webp"
     ],
     "datasheet": {
       "available": true,
@@ -2698,7 +2698,7 @@ export const PRODUCTS_CATALOG = [
       }
     },
     "images": [
-      "/products/airconditionercompressor-source/danfoss/danfoss-compressor-sm-110-125x125-b176b200.webp",
+      "/products/airconditionercompressor-source/danfoss/danfoss-compressor-sm-110-500x500-07e09578.webp",
       "/products/airconditionercompressor-source/danfoss/danfoss-compressor-sm-110-500x500-07e09578.webp"
     ],
     "datasheet": {
@@ -3193,7 +3193,7 @@ export const PRODUCTS_CATALOG = [
     },
     "images": [
       "/products/airconditionercompressor-source/daikin/daikin-jt125-scroll-compressor-125x125-ead3c188.webp",
-      "/products/airconditionercompressor-source/daikin/daikin-jt265d-scroll-compressor-125x125-4d027048.webp"
+      "/products/airconditionercompressor-source/daikin/daikin-jt265d-scroll-compressor-500x500-5f5f3841.webp"
     ],
     "datasheet": {
       "available": true,
@@ -3274,7 +3274,7 @@ export const PRODUCTS_CATALOG = [
       }
     },
     "images": [
-      "/products/airconditionercompressor-source/daikin/daikin-jt265d-scroll-compressor-125x125-4d027048.webp",
+      "/products/airconditionercompressor-source/daikin/daikin-jt265d-scroll-compressor-500x500-5f5f3841.webp",
       "/products/airconditionercompressor-source/daikin/daikin-jt265d-scroll-compressor-500x500-5f5f3841.webp"
     ],
     "datasheet": {
@@ -3603,7 +3603,7 @@ export const PRODUCTS_CATALOG = [
     },
     "images": [
       "/products/airconditionercompressor-source/daikin/daikin-refrigeration-compressors-125x125-99384e6c.webp",
-      "/products/airconditionercompressor-source/daikin/inverter-compressor-daikin-vrv-125x125-173efbb4.webp"
+      "/products/airconditionercompressor-source/daikin/inverter-compressor-daikin-vrv-500x500-6028a222.webp"
     ],
     "datasheet": {
       "available": true,
@@ -3684,7 +3684,7 @@ export const PRODUCTS_CATALOG = [
       }
     },
     "images": [
-      "/products/airconditionercompressor-source/daikin/inverter-compressor-daikin-vrv-125x125-173efbb4.webp",
+      "/products/airconditionercompressor-source/daikin/inverter-compressor-daikin-vrv-500x500-6028a222.webp",
       "/products/airconditionercompressor-source/daikin/inverter-compressor-daikin-vrv-500x500-6028a222.webp"
     ],
     "datasheet": {
@@ -5738,7 +5738,7 @@ export const PRODUCTS_CATALOG = [
     },
     "images": [
       "/products/airconditionercompressor-source/highly/1-ton-rotary-highly-compressor-125x125-aae1a117.webp",
-      "/products/airconditionercompressor-source/highly/highly-ate800-dc-inverter-rotary-125x125-ae345efb.webp"
+      "/products/airconditionercompressor-source/highly/highly-ate800-dc-inverter-rotary-500x500-1c9fc8dc.webp"
     ],
     "datasheet": {
       "available": true,
@@ -5819,7 +5819,7 @@ export const PRODUCTS_CATALOG = [
       }
     },
     "images": [
-      "/products/airconditionercompressor-source/highly/highly-ate800-dc-inverter-rotary-125x125-ae345efb.webp",
+      "/products/airconditionercompressor-source/highly/highly-ate800-dc-inverter-rotary-500x500-1c9fc8dc.webp",
       "/products/airconditionercompressor-source/highly/highly-ate800-dc-inverter-rotary-250x250-d678b38d.webp"
     ],
     "datasheet": {
@@ -6311,7 +6311,7 @@ export const PRODUCTS_CATALOG = [
       }
     },
     "images": [
-      "/products/airconditionercompressor-source/gmcc/1-5-ton-gmcc-rotary-compressor-125x125-a64f34c6.webp",
+      "/products/airconditionercompressor-source/gmcc/1-5-ton-gmcc-rotary-compressor-5-500x500-10d9a476.webp",
       "/products/airconditionercompressor-source/gmcc/1-5-ton-gmcc-rotary-compressor-5-500x500-10d9a476.webp"
     ],
     "datasheet": {
@@ -6640,7 +6640,7 @@ export const PRODUCTS_CATALOG = [
     },
     "images": [
       "/products/airconditionercompressor-source/gmcc/gmcc-2-0-tr-rotary-r22-compressor-24840-btu-125x125-8aebbfab.webp",
-      "/products/airconditionercompressor-source/gmcc/gmcc-rotary-refrigeration-compressor-1-125x125-af207e29.webp"
+      "/products/airconditionercompressor-source/gmcc/gmcc-rotary-refrigeration-compressor-1-500x500-5e31b3e1.webp"
     ],
     "datasheet": {
       "available": true,
@@ -6721,7 +6721,7 @@ export const PRODUCTS_CATALOG = [
       }
     },
     "images": [
-      "/products/airconditionercompressor-source/gmcc/gmcc-rotary-refrigeration-compressor-1-125x125-af207e29.webp",
+      "/products/airconditionercompressor-source/gmcc/gmcc-rotary-refrigeration-compressor-1-500x500-5e31b3e1.webp",
       "/products/airconditionercompressor-source/gmcc/gmcc-rotary-refrigeration-compressor-1-500x500-5e31b3e1.webp"
     ],
     "datasheet": {
@@ -6804,7 +6804,7 @@ export const PRODUCTS_CATALOG = [
     },
     "images": [
       "/products/airconditionercompressor-source/gmcc/gmcc-rotary-refrigeration-compressor-1-500x500-5e31b3e1.webp",
-      "/products/airconditionercompressor-source/gmcc/1-5-ton-gmcc-rotary-compressor-125x125-a64f34c6.webp"
+      "/products/airconditionercompressor-source/gmcc/1-5-ton-gmcc-rotary-compressor-5-500x500-10d9a476.webp"
     ],
     "datasheet": {
       "available": true,
@@ -7542,7 +7542,7 @@ export const PRODUCTS_CATALOG = [
     },
     "images": [
       "/products/airconditionercompressor-source/mitsubishi/1-5-ton-mitsubishi-sci-rotary-compressor-125x125-dd9e3c19.webp",
-      "/products/airconditionercompressor-source/mitsubishi/2-ton-mitsibushi-rotary-compressor-125x125-0adcc402.webp"
+      "/products/airconditionercompressor-source/mitsubishi/2-ton-mitsibushi-rotary-compressor-500x500-2291a36e.webp"
     ],
     "datasheet": {
       "available": true,
@@ -7623,8 +7623,8 @@ export const PRODUCTS_CATALOG = [
       }
     },
     "images": [
-      "/products/airconditionercompressor-source/mitsubishi/2-ton-mitsibushi-rotary-compressor-125x125-0adcc402.webp",
-      "/products/airconditionercompressor-source/mitsubishi/2-ton-mitsibushi-rotary-compressor-125x125-7be517e6.webp"
+      "/products/airconditionercompressor-source/mitsubishi/2-ton-mitsibushi-rotary-compressor-500x500-2291a36e.webp",
+      "/products/airconditionercompressor-source/mitsubishi/2-ton-mitsibushi-rotary-compressor-500x500-2291a36e.webp"
     ],
     "datasheet": {
       "available": true,
@@ -7705,7 +7705,7 @@ export const PRODUCTS_CATALOG = [
       }
     },
     "images": [
-      "/products/airconditionercompressor-source/mitsubishi/2-ton-mitsibushi-rotary-compressor-125x125-7be517e6.webp",
+      "/products/airconditionercompressor-source/mitsubishi/2-ton-mitsibushi-rotary-compressor-500x500-2291a36e.webp",
       "/products/airconditionercompressor-source/mitsubishi/2-ton-mitsibushi-rotary-compressor-500x500-2291a36e.webp"
     ],
     "datasheet": {
@@ -8813,7 +8813,7 @@ export const PRODUCTS_CATALOG = [
       "/products/airconditionercompressor-source/danfoss/danfoss-sz185-scroll-compressor-500x500-eb6e8938.webp",
       "/products/airconditionercompressor-source/danfoss/danfoss-sz185-scroll-compressor-500x500-1dc3b6d7.webp",
       "/products/airconditionercompressor-source/danfoss/danfoss-sz185-scroll-compressor-250x250-32b0c10e.webp",
-      "/products/airconditionercompressor-source/danfoss/danfoss-sz185-scroll-compressor-125x125-a6953c88.webp"
+      "/products/airconditionercompressor-source/danfoss/danfoss-sz185-scroll-compressor-500x500-1dc3b6d7.webp"
     ],
     "specs": {},
     "pdfUrl": "/datasheets/danfoss-sz185-datasheet.pdf",

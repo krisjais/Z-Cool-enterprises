@@ -16,8 +16,21 @@ export default function ProductCard({
 }) {
   const [internalQuoteOpen, setInternalQuoteOpen] = useState(false);
   const [imgError, setImgError] = useState(false);
+  const [tiltStyle, setTiltStyle] = useState(undefined);
 
   if (!product) return null;
+
+  const handlePointerMove = (e) => {
+    if (e.pointerType !== 'mouse') return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    const px = (e.clientX - rect.left) / rect.width - 0.5;
+    const py = (e.clientY - rect.top) / rect.height - 0.5;
+    setTiltStyle({
+      transform: `perspective(900px) rotateX(${(-py * 3).toFixed(2)}deg) rotateY(${(px * 3).toFixed(2)}deg)`,
+    });
+  };
+
+  const handlePointerLeave = () => setTiltStyle(undefined);
 
   const handleQuote = (e) => {
     e.preventDefault();
@@ -53,7 +66,10 @@ export default function ProductCard({
   return (
     <>
       <article
-        className={`group flex flex-col h-full bg-white border border-slate-200/90 rounded-xl hover:border-[#0E4B75]/45 hover:shadow-md transition-all duration-200 text-[#0F172A] overflow-hidden ${className}`}
+        onPointerMove={handlePointerMove}
+        onPointerLeave={handlePointerLeave}
+        style={tiltStyle}
+        className={`group flex flex-col h-full bg-white border border-slate-200/90 rounded-xl hover:border-[#0E4B75]/45 hover:shadow-md transition-[border-color,box-shadow,transform] duration-200 ease-out text-[#0F172A] overflow-hidden will-change-transform ${className}`}
       >
         {/* ── 1. HEADER BAR: BRAND & STATUS BADGE ── */}
         <div className="px-3.5 sm:px-4 py-2.5 bg-[#FAF9F6] border-b border-slate-200/80 flex items-center justify-between gap-2 text-xs">
@@ -186,7 +202,7 @@ export default function ProductCard({
             <button
               type="button"
               onClick={handleQuote}
-              className="min-h-[42px] px-3 py-2 bg-[#0E4B75] hover:bg-[#093757] text-white rounded-md text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors cursor-pointer text-center shadow-2xs"
+              className="min-h-[42px] px-3 py-2 bg-[#0E4B75] hover:bg-[#093757] text-white rounded-md text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors cursor-pointer text-center shadow-2xs toggle-squash"
             >
               <Send size={13} className="shrink-0" />
               <span>Enquire</span>

@@ -317,22 +317,28 @@ ${photo ? '\n*Photo:* Nameplate photo attached for identification' : ''}`;
 
           {/* Submission and External Contact Buttons */}
           <div className="space-y-3 pt-2">
-            {/* Primary: Direct Database Submission */}
+            {/* Primary: Direct Database Submission (Button-to-Progress morph) */}
             <button
               type="button"
               onClick={handleSaveToDatabase}
               disabled={isSubmitting}
-              className="w-full py-4 px-6 bg-[#1D6FA3] hover:bg-[#165680] text-white font-mono text-xs sm:text-sm font-bold uppercase tracking-wider rounded-lg flex items-center justify-center gap-2.5 shadow-md transition-all cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
+              className="relative overflow-hidden w-full py-4 px-6 bg-[#1D6FA3] hover:bg-[#165680] text-white font-mono text-xs sm:text-sm font-bold uppercase tracking-wider rounded-lg flex items-center justify-center gap-2.5 shadow-md transition-all cursor-pointer disabled:opacity-90 disabled:cursor-not-allowed toggle-squash"
             >
+              {isSubmitting && (
+                <span
+                  aria-hidden="true"
+                  className="btn-progress-bar absolute inset-y-0 left-0 w-1/2 bg-gradient-to-r from-transparent via-white/30 to-transparent pointer-events-none"
+                />
+              )}
               {isSubmitting ? (
                 <>
-                  <Loader2 size={18} className="animate-spin" />
-                  <span>SAVING ENQUIRY TO DATABASE...</span>
+                  <Loader2 size={18} className="animate-spin relative z-10" />
+                  <span className="relative z-10">SAVING ENQUIRY TO DATABASE...</span>
                 </>
               ) : (
                 <>
-                  <Database size={18} />
-                  <span>SAVE &amp; SUBMIT ENQUIRY DIRECTLY</span>
+                  <Database size={18} className="relative z-10" />
+                  <span className="relative z-10">SAVE &amp; SUBMIT ENQUIRY DIRECTLY</span>
                 </>
               )}
             </button>
