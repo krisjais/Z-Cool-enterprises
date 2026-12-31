@@ -81,7 +81,7 @@ export default function HeroSection() {
               <span className="absolute bottom-2.5 right-2.5 w-3 h-3 border-b border-r border-[#0E4B75]/35 pointer-events-none" aria-hidden="true" />
 
               <img
-                src="/ac_compressor.png"
+                src="/ac_compressor.webp"
                 alt="Representative Commercial Scroll Compressor Unit"
                 className="h-[190px] min-[375px]:h-[210px] w-auto object-contain select-none relative z-10 drop-shadow-sm"
                 width={320}
@@ -253,7 +253,7 @@ export default function HeroSection() {
                   <span className="absolute bottom-3 right-3 w-3 h-3 border-b border-r border-slate-300 pointer-events-none" aria-hidden="true" />
 
                   <img
-                    src="/ac_compressor.png"
+                    src="/ac_compressor.webp"
                     alt="Representative Commercial Scroll Compressor Unit"
                     className="max-h-[220px] sm:max-h-[290px] w-auto object-contain select-none relative z-10 drop-shadow-sm"
                     width={380}

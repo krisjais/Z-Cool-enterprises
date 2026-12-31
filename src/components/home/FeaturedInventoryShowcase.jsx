@@ -100,7 +100,7 @@ export default function FeaturedInventoryShowcase() {
                     height={450}
                     onError={(e) => {
                       e.currentTarget.onerror = null;
-                      e.currentTarget.src = '/ac_compressor.png';
+                      e.currentTarget.src = '/ac_compressor.webp';
                     }}
                   />
                 </div>

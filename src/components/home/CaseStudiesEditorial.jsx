@@ -12,16 +12,16 @@ const CASE_ICONS = {
 };
 
 const CASE_IMAGES = {
-  'commercial-tower-mumbai': '/ac_compressor.png',
-  'hotel-vrv-retrofit': '/ac_compressor_2.png',
-  'cold-storage-refurbishment': '/ac_compressor_3.png',
+  'commercial-tower-mumbai': '/ac_compressor.webp',
+  'hotel-vrv-retrofit': '/ac_compressor_2.webp',
+  'cold-storage-refurbishment': '/ac_compressor_3.webp',
 };
 
 export default function CaseStudiesEditorial() {
   const [activeTab, setActiveTab] = useState(0);
   const currentCase = CASE_STUDIES[activeTab] || CASE_STUDIES[0];
   const Icon = CASE_ICONS[currentCase.sector] || Building2;
-  const imageSrc = CASE_IMAGES[currentCase.id] || '/ac_compressor.png';
+  const imageSrc = CASE_IMAGES[currentCase.id] || '/ac_compressor.webp';
 
   return (
     <section id="case-studies" className="py-20 lg:py-24 bg-[#F8F9FA] border-b border-slate-200 relative overflow-hidden">

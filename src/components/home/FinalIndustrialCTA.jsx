@@ -17,7 +17,7 @@ export default function FinalIndustrialCTA() {
         {/* Extremely Subtle Watermark Silhouette on Right */}
         <div className="absolute -right-16 top-1/2 -translate-y-1/2 w-[560px] opacity-[0.05] pointer-events-none select-none hidden lg:block">
           <img
-            src="/ac_compressor.png"
+            src="/ac_compressor.webp"
             alt=""
             className="w-full h-auto filter grayscale invert"
             width={560}

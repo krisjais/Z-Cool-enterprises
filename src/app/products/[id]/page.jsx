@@ -101,7 +101,7 @@ export async function generateMetadata({ params }) {
 
     const rawImg = product.images?.[0]
       ? (typeof product.images[0] === 'object' ? product.images[0].url : product.images[0])
-      : '/ac_compressor.png';
+      : '/ac_compressor.webp';
     const ogImage = rawImg.startsWith('http') ? rawImg : `${siteUrl}${rawImg.startsWith('/') ? rawImg : `/${rawImg}`}`;
 
     return {

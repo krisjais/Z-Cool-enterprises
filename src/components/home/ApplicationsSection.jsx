@@ -11,7 +11,7 @@ const APPLICATIONS = [
     tag: 'COMMERCIAL HVAC',
     title: 'Commercial Air Conditioning',
     desc: 'Scroll and rotary replacement compressors for office buildings, retail complexes, packaged rooftop units, and central ducted splits.',
-    image: '/ac_compressor.png',
+    image: '/ac_compressor.webp',
     href: '/products?category=Scroll%20Compressors',
   },
   {
@@ -27,7 +27,7 @@ const APPLICATIONS = [
     tag: 'COLD CHAIN',
     title: 'Cold Storage & Refrigeration',
     desc: 'Heavy-duty reciprocating piston compressors for walk-in cold rooms, dairy storage, food processing, and low-temperature freezers.',
-    image: '/ac_compressor_3.png',
+    image: '/ac_compressor_3.webp',
     href: '/products?category=Reciprocating%20Compressors',
   },
   {
@@ -143,6 +143,7 @@ export default function ApplicationsSection() {
                       width={120}
                       height={120}
                       loading="lazy"
+                      decoding="async"
                     />
                   </div>
                 </div>
@@ -172,6 +173,7 @@ export default function ApplicationsSection() {
                       width={72}
                       height={72}
                       loading="lazy"
+                      decoding="async"
                     />
                   </div>
 
@@ -239,6 +241,7 @@ export default function ApplicationsSection() {
                     width={140}
                     height={140}
                     loading="lazy"
+                    decoding="async"
                   />
                 </div>
               </Link>

@@ -24,7 +24,7 @@ export const ARTICLES = [
     ],
     takeaway:
       'Always photograph the entire compressor nameplate before removing a failed unit to avoid guessing replacement voltage or mounting pitch.',
-    image: '/ac_compressor.png',
+    image: '/ac_compressor.webp',
     catalogLink: { text: 'Browse Tested Compressors', href: '/products' },
     actionLink: { text: 'Send Nameplate Photo for Matching', action: 'photo_upload' },
     featured: true,
@@ -43,7 +43,7 @@ export const ARTICLES = [
     ],
     takeaway:
       'For units above 3 TR, standard commercial air conditioners almost exclusively use scroll compressors for efficiency and lower vibration.',
-    image: '/ac_compressor_2.png',
+    image: '/ac_compressor_2.webp',
     catalogLink: { text: 'View Scroll Compressors', href: '/products?type=Scroll' },
     actionLink: { text: 'Request a Model Match', action: 'quote_modal' },
     featured: false,
@@ -62,7 +62,7 @@ export const ARTICLES = [
     ],
     takeaway:
       'Always verify supply voltage and phase rotation with a meter before wiring the terminal block of a replacement 3-phase compressor.',
-    image: '/ac_compressor_3.png',
+    image: '/ac_compressor_3.webp',
     catalogLink: { text: 'View 3-Phase Inventory', href: '/products' },
     actionLink: { text: 'Check Electrical Compatibility', action: 'quote_modal' },
     featured: false,
@@ -81,7 +81,7 @@ export const ARTICLES = [
     ],
     takeaway:
       'Never leave compressor suction or discharge rubber plugs open to atmospheric humidity prior to installation.',
-    image: '/ac_compressor.png',
+    image: '/ac_compressor.webp',
     catalogLink: { text: 'View Replacement Inventory', href: '/products' },
     actionLink: { text: 'Ask Sourcing Desk About Refrigerants', action: 'quote_modal' },
     featured: false,
@@ -100,7 +100,7 @@ export const ARTICLES = [
     ],
     takeaway:
       'Commercial HVAC replacements should always come from suppliers who verify winding integrity and supply units with sealed, dry ports.',
-    image: '/ac_compressor_2.png',
+    image: '/ac_compressor_2.webp',
     catalogLink: { text: 'Explore Refurbishment Standards', href: '/refurbishment' },
     actionLink: { text: 'Inquire About Refurbished Units', action: 'quote_modal' },
     featured: false,
@@ -120,7 +120,7 @@ export const ARTICLES = [
     ],
     takeaway:
       'Sending a clear photograph of the compressor nameplate sticker cuts identification time and eliminates model confusion.',
-    image: '/ac_compressor_3.png',
+    image: '/ac_compressor_3.webp',
     catalogLink: { text: 'Browse Compressor Catalog', href: '/products' },
     actionLink: { text: 'Attach Nameplate Photo Now', action: 'photo_upload' },
     featured: false,

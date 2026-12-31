@@ -11,6 +11,7 @@ import { getVerifiedDocumentInfo } from '@/lib/datasheetVerification';
 export default function ProductCard({
   product,
   onQuoteClick,
+  priority = false,
   className = '',
 }) {
   const [internalQuoteOpen, setInternalQuoteOpen] = useState(false);
@@ -74,14 +75,16 @@ export default function ProductCard({
               className="w-full h-full flex flex-col items-center justify-center relative"
               aria-label={`View details for ${product.name}`}
             >
-              <div className="relative w-full h-full max-h-[140px] flex items-center justify-center">
+              <div className="relative w-full h-[140px] flex items-center justify-center shrink-0">
                 <Image
                   src={imageSrc}
                   alt={altText}
                   fill
                   className="object-contain group-hover:scale-[1.02] transition-transform duration-200 select-none"
                   sizes="(max-width: 640px) 90vw, (max-width: 1024px) 45vw, 30vw"
-                  loading="lazy"
+                  priority={priority}
+                  loading={priority ? undefined : 'lazy'}
+                  decoding="async"
                   unoptimized={isExternal}
                   onError={() => setImgError(true)}
                 />
@@ -104,15 +107,18 @@ export default function ProductCard({
           )}
         </div>
 
-        {/* ── 2B. DISCLAIMER CAPTION ── */}
+        {/* ── 2B. DISCLAIMER CAPTION (compact single-line) ── */}
         <div className="px-3 py-1.5 bg-stone-50 border-t border-b border-stone-200 text-center">
-          <p className="text-[11px] text-slate-600 leading-snug font-medium">
+          <p
+            title={product.imageDisclaimer || 'Representative model — confirm by nameplate'}
+            className="text-[10.5px] text-slate-600 leading-snug font-medium truncate"
+          >
             {product.imageDisclaimer || 'Representative model — confirm by nameplate'}
           </p>
         </div>
 
         {/* ── 3. PRODUCT IDENTIFICATION & SPECS ── */}
-        <div className="p-4 sm:p-5 flex flex-col flex-grow justify-between space-y-4">
+        <div className="p-4 sm:p-5 flex flex-col flex-grow gap-3.5">
           <div className="space-y-1.5">
             {product.code && (
               <div className="text-xs font-bold font-mono text-[#0E4B75] tracking-wide">
@@ -134,9 +140,10 @@ export default function ProductCard({
             </p>
           </div>
 
-          {/* ── 4. SPEC ROWS ── */}
+          {/* ── 4. SPEC ROWS (pinned with actions so card buttons align cleanly) ── */}
+          <div className="mt-auto space-y-3">
           {specRows.length > 0 && (
-            <div className="pt-3 border-t border-stone-100 space-y-2 text-xs">
+            <div className="pt-3 border-t border-stone-100 space-y-1.5 text-xs">
               {specRows.slice(0, 3).map((item) => (
                 <div key={item.label} className="flex items-start justify-between gap-2.5">
                   <span className="text-slate-500 shrink-0 text-[11px] font-medium">
@@ -151,7 +158,7 @@ export default function ProductCard({
           )}
 
           {/* ── 4B. VERIFIED DOCUMENT STATUS ── */}
-          <div className="pt-1">
+          <div>
             <span
               className={`inline-flex items-center gap-1.5 font-mono text-[10px] font-medium px-2 py-0.5 rounded border ${
                 docInfo.type === 'exact-model'
@@ -167,7 +174,7 @@ export default function ProductCard({
           </div>
 
           {/* ── 5. CARD ACTIONS ── */}
-          <div className="pt-3 border-t border-slate-200/80 grid grid-cols-2 gap-2 mt-auto">
+          <div className="pt-3 border-t border-slate-200/80 grid grid-cols-2 gap-2">
             <Link
               href={`/products/${product.id}`}
               className="min-h-[42px] px-3 py-2 bg-white border border-slate-300 hover:border-[#0E4B75] hover:bg-slate-50 text-[#0A1E36] rounded-md text-xs font-semibold flex items-center justify-center gap-1 transition-colors text-center"
@@ -184,6 +191,7 @@ export default function ProductCard({
               <Send size={13} className="shrink-0" />
               <span>Enquire</span>
             </button>
+          </div>
           </div>
         </div>
       </article>

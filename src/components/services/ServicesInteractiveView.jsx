@@ -357,7 +357,7 @@ export default function ServicesInteractiveView({ products = [] }) {
             <div className="lg:col-span-5">
               <div className="relative aspect-[4/3] bg-white border border-slate-200/90 rounded-2xl p-6 sm:p-8 flex items-center justify-center shadow-2xl group">
                 <Image
-                  src="/ac_compressor_3.png"
+                  src="/ac_compressor_3.webp"
                   alt="Refurbished AC compressor ready for B2B supply"
                   width={440}
                   height={340}

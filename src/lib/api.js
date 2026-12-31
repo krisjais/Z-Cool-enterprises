@@ -260,14 +260,14 @@ function getStaticProductsByCategory(slug) {
  * Resolves relative /uploads paths to full backend URL, supports Cloudinary URLs and object format
  */
 export function resolveImageUrl(src) {
-  if (!src) return '/ac_compressor.png';
+  if (!src) return '/ac_compressor.webp';
 
   // Handle { url, publicId } object format
   if (typeof src === 'object' && src !== null && src.url) {
     src = src.url;
   }
 
-  if (typeof src !== 'string' || !src.trim()) return '/ac_compressor.png';
+  if (typeof src !== 'string' || !src.trim()) return '/ac_compressor.webp';
 
   const cleanSrc = src.trim();
 

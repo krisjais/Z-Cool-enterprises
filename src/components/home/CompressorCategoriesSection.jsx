@@ -2,7 +2,7 @@
 
 import React, { useEffect, useRef } from 'react';
 import Link from 'next/link';
-import { ArrowRight, ChevronRight } from 'lucide-react';
+import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
 import { gsap } from '@/lib/gsap';
 
 const CATEGORIES = [
@@ -13,7 +13,7 @@ const CATEGORIES = [
     slug: 'Scroll Compressors',
     desc: 'High-efficiency orbital scroll units for commercial ducted splits, package units, and water chillers.',
     brands: 'Copeland, Daikin, Danfoss',
-    image: '/ac_compressor.png',
+    image: '/ac_compressor.webp',
     alt: 'Representative Commercial Scroll Compressor',
   },
   {
@@ -23,7 +23,7 @@ const CATEGORIES = [
     slug: 'Rotary Compressors',
     desc: 'Compact single and twin rotary compressors for commercial split systems, ceiling cassettes, and modular cooling.',
     brands: 'LG Commercial, Highly, GMCC, Mitsubishi',
-    image: '/ac_compressor_2.png',
+    image: '/ac_compressor_2.webp',
     alt: 'Representative Commercial Rotary Compressor',
   },
   {
@@ -33,7 +33,7 @@ const CATEGORIES = [
     slug: 'Reciprocating Compressors',
     desc: 'Heavy-duty piston compressors engineered for cold storage rooms, deep freezers, and industrial refrigeration.',
     brands: 'Danfoss Maneurop, Copeland, Bitzer, Tecumseh',
-    image: '/ac_compressor_3.png',
+    image: '/ac_compressor_3.webp',
     alt: 'Representative Reciprocating Compressor',
   },
   {
@@ -50,6 +50,13 @@ const CATEGORIES = [
 
 export default function CompressorCategoriesSection() {
   const sectionRef = useRef(null);
+  const mobileRailRef = useRef(null);
+
+  const scrollMobileRail = (dir) => {
+    const el = mobileRailRef.current;
+    if (!el) return;
+    el.scrollBy({ left: dir * 290, behavior: 'smooth' });
+  };
 
   useEffect(() => {
     const el = sectionRef.current;
@@ -116,11 +123,31 @@ export default function CompressorCategoriesSection() {
 
         {/* Mobile V2: Swipeable Category Showcase (< 768px) */}
         <div className="md:hidden">
-          <div className="flex items-center justify-between text-[11px] font-mono uppercase tracking-wider text-slate-500 mb-3">
-            <span>Swipe Architectures</span>
-            <span>01 — 04</span>
+          <div className="flex items-center justify-between gap-2 mb-3">
+            <span className="text-[11px] font-mono uppercase tracking-wider text-slate-600 font-medium">
+              Swipe Architectures · 01 — 04
+            </span>
+            <div className="flex items-center gap-1.5">
+              <button
+                type="button"
+                onClick={() => scrollMobileRail(-1)}
+                aria-label="Previous compressor category"
+                className="w-9 h-9 rounded-md border border-slate-200 bg-[#F8F8F6] hover:bg-white text-[#0A1E36] flex items-center justify-center active:scale-95 transition-transform cursor-pointer"
+              >
+                <ChevronLeft size={16} />
+              </button>
+              <button
+                type="button"
+                onClick={() => scrollMobileRail(1)}
+                aria-label="Next compressor category"
+                className="w-9 h-9 rounded-md border border-slate-200 bg-[#F8F8F6] hover:bg-white text-[#0A1E36] flex items-center justify-center active:scale-95 transition-transform cursor-pointer"
+              >
+                <ChevronRight size={16} />
+              </button>
+            </div>
           </div>
           <div
+            ref={mobileRailRef}
             role="region"
             aria-label="Compressor Architectures"
             tabIndex={0}
@@ -150,6 +177,7 @@ export default function CompressorCategoriesSection() {
                     width={170}
                     height={170}
                     loading="lazy"
+                    decoding="async"
                   />
                 </div>
 
@@ -196,6 +224,7 @@ export default function CompressorCategoriesSection() {
                   width={160}
                   height={160}
                   loading="lazy"
+                  decoding="async"
                 />
               </div>
 

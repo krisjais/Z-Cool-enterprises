@@ -100,7 +100,7 @@ export default function NameplateMatchingSection() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
 
             {/* Left: Interactive Catalogue Finder (7 cols) */}
-            <div className="finder-animate lg:col-span-7 bg-white border border-slate-200/90 rounded-xl p-5 sm:p-7 shadow-xs flex flex-col justify-between">
+            <div className="finder-animate lg:col-span-7 bg-white border border-slate-200/90 rounded-xl p-5 sm:p-7 shadow-xs flex flex-col justify-between gap-5">
               <div className="space-y-4">
                 <div className="flex items-center justify-between gap-2 pb-3 border-b border-slate-100">
                   <h3 className="text-base sm:text-lg font-bold text-[#0A1E36]">
@@ -187,6 +187,22 @@ export default function NameplateMatchingSection() {
                     </button>
                   </div>
                 </form>
+              </div>
+
+              {/* Compact Matching Checklist (balances card height on desktop) */}
+              <div className="hidden md:grid grid-cols-3 gap-3 pt-4 border-t border-slate-100 text-[11px] text-slate-600">
+                <div className="bg-[#F8F8F6] border border-slate-200/70 rounded-lg px-3 py-2.5">
+                  <span className="font-mono font-bold text-[#0A1E36] block">01 · Model Code</span>
+                  <span className="text-slate-500 block mt-0.5">Search prefix or suffix</span>
+                </div>
+                <div className="bg-[#F8F8F6] border border-slate-200/70 rounded-lg px-3 py-2.5">
+                  <span className="font-mono font-bold text-[#0A1E36] block">02 · Electrical</span>
+                  <span className="text-slate-500 block mt-0.5">Confirm voltage &amp; phase</span>
+                </div>
+                <div className="bg-[#F8F8F6] border border-slate-200/70 rounded-lg px-3 py-2.5">
+                  <span className="font-mono font-bold text-[#0A1E36] block">03 · Nameplate</span>
+                  <span className="text-slate-500 block mt-0.5">Verify refrigerant &amp; oil</span>
+                </div>
               </div>
             </div>
 

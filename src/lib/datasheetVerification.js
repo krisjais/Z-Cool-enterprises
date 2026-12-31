@@ -2,14 +2,12 @@
  * Single shared datasheet verification helper for ProductCard, FeaturedModelsSection,
  * TechnicalDocumentationSection, and ProductDetailView.
  *
- * Rules:
- * - Only products with a genuinely archived, manufacturer-matching, model-confirmed OEM PDF
- *   may report `type: 'exact-model'` ("Exact-Model OEM Datasheet Available").
- * - Brand/series-wide OEM catalogues (e.g., Highly Rotary Compressor Catalogue) are explicitly
- *   classified as `type: 'family-catalogue'` ("OEM Series Catalogue Available") and never
- *   presented as an exact-model datasheet.
- * - Generated 1-page summary PDFs or unverified/missing documents return `type: 'on-request'`
- *   ("OEM Sheet on Request") with `url: null`.
+ * Document Classifications:
+ * - 'exact-model': Verified manufacturer-issued OEM PDF confirmed for the exact model.
+ * - 'family-catalogue': Manufacturer-issued multi-model series catalogue (e.g. Highly Rotary).
+ * - 'spec-sheet': Unique, brand- and model-matching local technical specification PDF
+ *   (`/datasheets/<Brand>-<Model>-Datasheet.pdf`), clearly distinguished from an OEM datasheet.
+ * - 'on-request': No valid matching PDF URL present; UI shows truthful Request Datasheet fallback.
  */
 
 export const HIGHLY_FAMILY_CATALOGUE = {
@@ -17,6 +15,7 @@ export const HIGHLY_FAMILY_CATALOGUE = {
   hasDocument: true,
   hasExactDatasheet: false,
   isCatalogue: true,
+  isSpecSheet: false,
   badgeLabel: 'OEM Series Catalogue Available',
   shortBadgeLabel: 'OEM Series Catalogue',
   title: 'Highly Rotary Compressor Series Catalogue',
@@ -47,6 +46,7 @@ export function getVerifiedDocumentInfo(product) {
       hasDocument: false,
       hasExactDatasheet: false,
       isCatalogue: false,
+      isSpecSheet: false,
       badgeLabel: 'OEM Sheet on Request',
       shortBadgeLabel: 'OEM Sheet on Request',
       url: null,
@@ -60,6 +60,7 @@ export function getVerifiedDocumentInfo(product) {
 
   const id = String(product.id || '').toLowerCase().trim();
   const brand = String(product.brand || '').toLowerCase().trim();
+  const rawModel = String(product.modelNumber || product.code || '').trim();
   const modelText = String(
     `${product.modelNumber || ''} ${product.code || ''} ${product.catalogCode || ''} ${product.name || ''}`
   ).toUpperCase();
@@ -78,6 +79,7 @@ export function getVerifiedDocumentInfo(product) {
       hasDocument: true,
       hasExactDatasheet: true,
       isCatalogue: false,
+      isSpecSheet: false,
       badgeLabel: 'Exact-Model OEM Datasheet Available',
       shortBadgeLabel: 'Exact-Model OEM PDF',
       title: exactEntry.title,
@@ -95,19 +97,51 @@ export function getVerifiedDocumentInfo(product) {
     return { ...HIGHLY_FAMILY_CATALOGUE };
   }
 
-  // 3. Default for all products without a verified exact-model OEM PDF
+  // 3. Model-specific local technical specification PDF (unique brand + model match)
+  if (
+    product.datasheet?.available &&
+    dsUrl.startsWith('/datasheets/') &&
+    dsUrl.toLowerCase().endsWith('.pdf')
+  ) {
+    const fileBase = dsUrl.split('/').pop().toLowerCase();
+    const fileNorm = fileBase.replace(/[^a-z0-9]/g, '');
+    const modelNorm = rawModel.toLowerCase().replace(/[^a-z0-9]/g, '');
+    const brandMatches = brand && fileBase.includes(brand);
+    const modelMatches = modelNorm && fileNorm.includes(modelNorm);
+
+    if (brandMatches && modelMatches) {
+      return {
+        type: 'spec-sheet',
+        hasDocument: true,
+        hasExactDatasheet: false,
+        isCatalogue: false,
+        isSpecSheet: true,
+        badgeLabel: 'Technical Spec Sheet (PDF)',
+        shortBadgeLabel: 'Spec Sheet PDF',
+        title: `${product.brand || ''} ${rawModel} Technical Specification Sheet`.trim(),
+        url: dsUrl,
+        filename: product.datasheet.filename || dsUrl.split('/').pop(),
+        manufacturer: product.brand || 'Z Cool Enterprises',
+        model: rawModel || product.id,
+        size: product.datasheet.size || 'PDF',
+      };
+    }
+  }
+
+  // 4. Default when no valid matching PDF is available
   return {
     type: 'on-request',
     hasDocument: false,
     hasExactDatasheet: false,
     isCatalogue: false,
+    isSpecSheet: false,
     badgeLabel: 'OEM Sheet on Request',
     shortBadgeLabel: 'OEM Sheet on Request',
     url: null,
     filename: null,
     title: null,
     manufacturer: product.brand || null,
-    model: product.modelNumber || product.code || null,
+    model: rawModel || null,
     size: null,
   };
 }

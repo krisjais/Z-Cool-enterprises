@@ -17,6 +17,7 @@ import {
 import ProductCard from '@/components/ui/ProductCard';
 import QuoteModal from '@/components/ui/QuoteModal';
 import { COMPANY_DETAILS } from '@/constants/company';
+import { useDebounce } from '@/hooks/useDebounce';
 
 const PRODUCTS_PER_PAGE = 12;
 
@@ -55,35 +56,41 @@ export default function ProductCatalogView({
   const pathname    = usePathname();
   const searchParams = useSearchParams();
 
-  const urlCategory = searchParams?.get('category') || searchParams?.get('type');
-  const urlBrand    = searchParams?.get('brand');
+  const urlCategory = searchParams?.get('category') || searchParams?.get('type') || initialCategory || 'All';
+  const urlBrand    = searchParams?.get('brand') || 'All';
   const urlSearch   = searchParams?.get('search') || searchParams?.get('q') || '';
-  const urlPage     = parseInt(searchParams?.get('page') || '1', 10);
-  const urlSort     = searchParams?.get('sort') || 'default';
+  const urlPageRaw  = parseInt(searchParams?.get('page') || '1', 10);
+  const urlPage     = Math.max(1, isNaN(urlPageRaw) ? (initialPage || 1) : urlPageRaw);
+  const urlSort     = searchParams?.get('sort') || initialSort || 'default';
+  const searchParamsKey = searchParams?.toString() || '';
 
+  const [prevSearchKey,    setPrevSearchKey]    = useState(searchParamsKey);
   const [searchTerm,       setSearchTerm]       = useState(urlSearch);
-  const [selectedCategory, setSelectedCategory] = useState(urlCategory || initialCategory || 'All');
-  const [selectedBrand,    setSelectedBrand]    = useState(urlBrand || 'All');
-  const [sortId,           setSortId]           = useState(urlSort || initialSort || 'default');
-  const [currentPage,      setCurrentPage]      = useState(Math.max(1, isNaN(urlPage) ? (initialPage || 1) : urlPage));
+  const debouncedSearchTerm = useDebounce(searchTerm, 300);
+  const [selectedCategory, setSelectedCategory] = useState(urlCategory);
+  const [selectedBrand,    setSelectedBrand]    = useState(urlBrand);
+  const [sortId,           setSortId]           = useState(urlSort);
+  const [currentPage,      setCurrentPage]      = useState(urlPage);
   const [isQuoteModalOpen, setIsQuoteModalOpen] = useState(false);
   const [quoteProduct,     setQuoteProduct]     = useState(null);
 
-  // Sync state if searchParams change externally (e.g. Back/Forward button or external links)
-  useEffect(() => {
-    if (searchParams) {
-      const cat = searchParams.get('category') || searchParams.get('type') || 'All';
-      const brand = searchParams.get('brand') || 'All';
-      const search = searchParams.get('search') || searchParams.get('q') || '';
-      const page = parseInt(searchParams.get('page') || '1', 10);
-      const sort = searchParams.get('sort') || 'default';
-      setSelectedCategory((prev) => (prev !== cat ? cat : prev));
-      setSelectedBrand((prev) => (prev !== brand ? brand : prev));
-      setSearchTerm((prev) => (prev !== search ? search : prev));
-      setCurrentPage((prev) => (prev !== page && page > 0 ? page : prev));
-      setSortId((prev) => (prev !== sort ? sort : prev));
-    }
-  }, [searchParams]);
+  // Sync local state when searchParams change externally (Back/Forward or external links)
+  // Uses React's state-adjustment pattern during render instead of setState inside useEffect.
+  if (searchParamsKey !== prevSearchKey) {
+    setPrevSearchKey(searchParamsKey);
+    const nextCat = searchParams?.get('category') || searchParams?.get('type') || 'All';
+    const nextBrand = searchParams?.get('brand') || 'All';
+    const nextSearch = searchParams?.get('search') || searchParams?.get('q') || '';
+    const nextPageRaw = parseInt(searchParams?.get('page') || '1', 10);
+    const nextPage = !isNaN(nextPageRaw) && nextPageRaw > 0 ? nextPageRaw : 1;
+    const nextSort = searchParams?.get('sort') || 'default';
+
+    if (selectedCategory !== nextCat) setSelectedCategory(nextCat);
+    if (selectedBrand !== nextBrand) setSelectedBrand(nextBrand);
+    if (searchTerm !== nextSearch) setSearchTerm(nextSearch);
+    if (currentPage !== nextPage) setCurrentPage(nextPage);
+    if (sortId !== nextSort) setSortId(nextSort);
+  }
 
   // Track whether filters caused a reset (to avoid infinite loops)
   const didFilterChange = useRef(false);
@@ -96,7 +103,7 @@ export default function ProductCatalogView({
       sort:     overrides.sort            ?? sortId,
       category: overrides.category        ?? (selectedCategory !== 'All' ? selectedCategory : ''),
       brand:    overrides.brand           ?? (selectedBrand !== 'All' ? selectedBrand : ''),
-      search:   overrides.search          ?? (searchTerm ? searchTerm : ''),
+      search:   overrides.search          ?? (debouncedSearchTerm ? debouncedSearchTerm : ''),
     };
 
     Object.entries(map).forEach(([k, v]) => {
@@ -115,8 +122,13 @@ export default function ProductCatalogView({
     }
 
     const qs = params.toString();
-    router.replace(`${pathname}${qs ? `?${qs}` : ''}`, { scroll: false });
-  }, [router, pathname, searchParams, currentPage, sortId, selectedCategory, selectedBrand, searchTerm]);
+    const nextUrl = `${pathname}${qs ? `?${qs}` : ''}`;
+    if (typeof window !== 'undefined') {
+      window.history.replaceState(null, '', nextUrl);
+    } else {
+      router.replace(nextUrl, { scroll: false });
+    }
+  }, [router, pathname, searchParams, currentPage, sortId, selectedCategory, selectedBrand, debouncedSearchTerm]);
 
   // ----- Approved Primary Categories -----
   const categories = [
@@ -143,7 +155,7 @@ export default function ProductCatalogView({
 
   // ----- Full filtered list (all pages combined) -----
   const filteredProducts = useMemo(() => {
-    const q = searchTerm.trim().toLowerCase();
+    const q = debouncedSearchTerm.trim().toLowerCase();
 
     const filtered = products.filter((product) => {
       const matchesSearch =
@@ -170,7 +182,7 @@ export default function ProductCatalogView({
     });
 
     return sortProducts(filtered, sortId);
-  }, [products, searchTerm, selectedCategory, selectedBrand, sortId]);
+  }, [products, debouncedSearchTerm, selectedCategory, selectedBrand, sortId]);
 
   // ----- Pagination derived values -----
   const totalPages    = Math.max(1, Math.ceil(filteredProducts.length / PRODUCTS_PER_PAGE));
@@ -179,27 +191,27 @@ export default function ProductCatalogView({
   const pageProducts  = filteredProducts.slice(pageStart, pageStart + PRODUCTS_PER_PAGE);
 
   // When filters change, reset to page 1
-  const prevFilters = useRef({ searchTerm, selectedCategory, selectedBrand, sortId });
+  const prevFilters = useRef({ searchTerm: debouncedSearchTerm, selectedCategory, selectedBrand, sortId });
   useEffect(() => {
     const prev = prevFilters.current;
     const changed =
-      prev.searchTerm       !== searchTerm       ||
-      prev.selectedCategory !== selectedCategory ||
-      prev.selectedBrand    !== selectedBrand    ||
+      prev.searchTerm       !== debouncedSearchTerm ||
+      prev.selectedCategory !== selectedCategory    ||
+      prev.selectedBrand    !== selectedBrand       ||
       prev.sortId           !== sortId;
     if (changed) {
-      prevFilters.current = { searchTerm, selectedCategory, selectedBrand, sortId };
+      prevFilters.current = { searchTerm: debouncedSearchTerm, selectedCategory, selectedBrand, sortId };
       setCurrentPage(1);
       updateUrl({
         page: 1,
         sort: sortId,
         category: selectedCategory !== 'All' ? selectedCategory : '',
         brand: selectedBrand !== 'All' ? selectedBrand : '',
-        search: searchTerm,
+        search: debouncedSearchTerm,
       });
     }
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [searchTerm, selectedCategory, selectedBrand, sortId]);
+  }, [debouncedSearchTerm, selectedCategory, selectedBrand, sortId]);
 
   // Sync URL when page changes explicitly
   const goToPage = useCallback((page) => {
@@ -234,7 +246,11 @@ export default function ProductCatalogView({
     setSelectedBrand('All');
     setSortId('default');
     setCurrentPage(1);
-    router.replace(pathname, { scroll: false });
+    if (typeof window !== 'undefined') {
+      window.history.replaceState(null, '', pathname);
+    } else {
+      router.replace(pathname, { scroll: false });
+    }
   };
 
   return (
@@ -285,7 +301,13 @@ export default function ProductCatalogView({
           <div className="sm:col-span-4">
             <select
               value={selectedBrand}
-              onChange={(e) => setSelectedBrand(e.target.value)}
+              onChange={(e) => {
+                const nextBrand = e.target.value;
+                setSelectedBrand(nextBrand);
+                setCurrentPage(1);
+                prevFilters.current = { ...prevFilters.current, selectedBrand: nextBrand };
+                updateUrl({ brand: nextBrand === 'All' ? '' : nextBrand, page: 1 });
+              }}
               className="w-full min-h-[44px] px-3.5 py-2.5 bg-stone-50 border border-stone-300 rounded-lg text-sm text-slate-800 font-medium focus:outline-none focus:bg-white focus:border-[#0E4B75] focus:ring-2 focus:ring-[#0E4B75]/20 cursor-pointer transition-all"
               aria-label="Filter by manufacturer brand"
             >
@@ -298,12 +320,12 @@ export default function ProductCatalogView({
         </div>
 
         {/* Row 2: Category pills + Sort */}
-        <div className="pt-2 border-t border-stone-100 flex flex-wrap items-center gap-2">
+        <div className="pt-2 border-t border-stone-100 flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-2.5 sm:gap-2">
           <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider mr-1 hidden sm:inline shrink-0">
             Category:
           </span>
 
-          {/* Category pills – scrollable on small screens */}
+          {/* Category pills */}
           <div className="flex flex-wrap gap-2 flex-1 min-w-0">
             {categories.map((cat) => {
               const isSelected = selectedCategory === cat.id;
@@ -311,7 +333,12 @@ export default function ProductCatalogView({
                 <button
                   key={cat.id}
                   type="button"
-                  onClick={() => setSelectedCategory(cat.id)}
+                  onClick={() => {
+                    setSelectedCategory(cat.id);
+                    setCurrentPage(1);
+                    prevFilters.current = { ...prevFilters.current, selectedCategory: cat.id };
+                    updateUrl({ category: cat.id === 'All' ? '' : cat.id, page: 1 });
+                  }}
                   className={`min-h-[38px] px-3 sm:px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer whitespace-nowrap ${
                     isSelected
                       ? 'bg-[#0E4B75] text-white shadow-2xs'
@@ -325,12 +352,18 @@ export default function ProductCatalogView({
           </div>
 
           {/* Sort dropdown */}
-          <div className="flex items-center gap-1.5 shrink-0 ml-auto">
+          <div className="flex items-center gap-1.5 shrink-0 w-full sm:w-auto sm:ml-auto">
             <ArrowUpDown size={14} className="text-slate-400 hidden sm:block" />
             <select
               value={sortId}
-              onChange={(e) => setSortId(e.target.value)}
-              className="min-h-[38px] px-2.5 py-1.5 bg-stone-50 border border-stone-200 rounded-lg text-xs text-slate-700 font-medium focus:outline-none focus:border-[#0E4B75] focus:ring-1 focus:ring-[#0E4B75]/20 cursor-pointer transition-all"
+              onChange={(e) => {
+                const nextSort = e.target.value;
+                setSortId(nextSort);
+                setCurrentPage(1);
+                prevFilters.current = { ...prevFilters.current, sortId: nextSort };
+                updateUrl({ sort: nextSort, page: 1 });
+              }}
+              className="w-full sm:w-auto min-h-[38px] px-2.5 py-1.5 bg-stone-50 border border-stone-200 rounded-lg text-xs text-slate-700 font-medium focus:outline-none focus:border-[#0E4B75] focus:ring-1 focus:ring-[#0E4B75]/20 cursor-pointer transition-all"
               aria-label="Sort products"
             >
               {SORT_OPTIONS.map(opt => (
@@ -385,11 +418,12 @@ export default function ProductCatalogView({
       {pageProducts.length > 0 ? (
         <>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
-            {pageProducts.map((product) => (
+            {pageProducts.map((product, index) => (
               <ProductCard
                 key={product.id}
                 product={product}
                 onQuoteClick={handleOpenQuote}
+                priority={index < 3}
               />
             ))}
           </div>
@@ -455,38 +489,89 @@ export default function ProductCatalogView({
           )}
         </>
       ) : (
-        /* ── 6. EMPTY STATE ── */
-        <div className="bg-white border border-stone-200 rounded-xl p-8 sm:p-12 text-center space-y-4 shadow-xs">
-          <div className="w-14 h-14 rounded-full bg-stone-100 border border-stone-200 mx-auto flex items-center justify-center">
-            <FileQuestion size={28} className="text-[#0E4B75]" />
-          </div>
-          <div className="space-y-1">
-            <h3 className="text-lg font-bold text-slate-900">
-              No Compressors Match Your Search
-            </h3>
-            <p className="text-slate-600 text-xs sm:text-sm max-w-md mx-auto leading-relaxed">
-              We source and match replacement models beyond our listed catalog. Reset filters or send a nameplate photo for custom matching.
-            </p>
-          </div>
-          <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
-            <button
-              type="button"
-              onClick={handleResetFilters}
-              className="min-h-[44px] px-5 py-2.5 rounded-lg bg-stone-100 hover:bg-stone-200 text-slate-800 text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
+        /* ── 6. EMPTY STATE (Search Zero-Results vs Empty Category) ── */
+        (() => {
+          const activeQuery = debouncedSearchTerm.trim();
+          const isSearchEmpty = activeQuery.length > 0;
+          const isCategoryEmpty = !isSearchEmpty && selectedCategory !== 'All';
+          const selectedCategoryLabel =
+            categories.find((c) => c.id === selectedCategory)?.label || selectedCategory;
+
+          return (
+            <div
+              className="bg-white border border-stone-200 rounded-xl p-8 sm:p-12 text-center space-y-4 shadow-xs"
+              role="status"
             >
-              <RotateCcw size={14} />
-              <span>Clear All Filters</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => handleOpenQuote(null)}
-              className="min-h-[44px] px-5 py-2.5 rounded-lg bg-[#0E4B75] hover:bg-[#093757] text-white text-xs font-semibold flex items-center gap-2 transition-colors cursor-pointer shadow-xs"
-            >
-              <Camera size={14} />
-              <span>Submit Nameplate Photo for Match</span>
-            </button>
-          </div>
-        </div>
+              <div className="w-14 h-14 rounded-full bg-stone-100 border border-stone-200 mx-auto flex items-center justify-center">
+                {isSearchEmpty ? (
+                  <Search size={26} className="text-[#0E4B75]" />
+                ) : (
+                  <FileQuestion size={28} className="text-[#0E4B75]" />
+                )}
+              </div>
+
+              <div className="space-y-1.5">
+                <h3 className="text-lg font-bold text-slate-900">
+                  {isSearchEmpty
+                    ? `No results found for “${activeQuery}”`
+                    : isCategoryEmpty
+                    ? `No Compressors in ${selectedCategoryLabel} Right Now`
+                    : 'No Compressors Match Your Filters'}
+                </h3>
+                <p className="text-slate-600 text-xs sm:text-sm max-w-md mx-auto leading-relaxed">
+                  {isSearchEmpty
+                    ? 'Try checking the model code spelling, searching by brand name, or clear your search to view available compressors.'
+                    : isCategoryEmpty
+                    ? 'There are currently no published listings in this category. Browse all available products or send a nameplate photo for sourcing.'
+                    : 'We source and match replacement models beyond our listed catalog. Browse all products or send a nameplate photo for custom matching.'}
+                </p>
+              </div>
+
+              <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+                {isSearchEmpty ? (
+                  <>
+                    <button
+                      type="button"
+                      onClick={() => setSearchTerm('')}
+                      className="min-h-[44px] px-5 py-2.5 rounded-lg bg-[#0E4B75] hover:bg-[#093757] text-white text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer shadow-xs"
+                    >
+                      <X size={14} />
+                      <span>Clear Search</span>
+                    </button>
+                    {selectedCategory !== 'All' || selectedBrand !== 'All' ? (
+                      <button
+                        type="button"
+                        onClick={handleResetFilters}
+                        className="min-h-[44px] px-5 py-2.5 rounded-lg bg-stone-100 hover:bg-stone-200 text-slate-800 text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
+                      >
+                        <RotateCcw size={14} />
+                        <span>Browse All Products</span>
+                      </button>
+                    ) : null}
+                  </>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={handleResetFilters}
+                    className="min-h-[44px] px-5 py-2.5 rounded-lg bg-[#0E4B75] hover:bg-[#093757] text-white text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer shadow-xs"
+                  >
+                    <RotateCcw size={14} />
+                    <span>Browse All Products</span>
+                  </button>
+                )}
+
+                <button
+                  type="button"
+                  onClick={() => handleOpenQuote(null)}
+                  className="min-h-[44px] px-5 py-2.5 rounded-lg bg-stone-100 hover:bg-stone-200 text-slate-800 text-xs font-semibold flex items-center gap-2 transition-colors cursor-pointer"
+                >
+                  <Camera size={14} />
+                  <span>Submit Nameplate Photo for Match</span>
+                </button>
+              </div>
+            </div>
+          );
+        })()
       )}
 
       {/* ── 7. SOURCING ASSISTANCE BANNER ── */}

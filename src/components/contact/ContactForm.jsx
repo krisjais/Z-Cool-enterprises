@@ -157,7 +157,7 @@ ${photo ? '\n*Photo:* Nameplate photo attached for identification' : ''}`;
   )}&body=${encodeURIComponent(compiledSummary)}`;
 
   return (
-    <div className="bg-white border border-slate-200 rounded-xl p-6 sm:p-8 lg:p-10 shadow-xs">
+    <div className="bg-white border border-slate-200 rounded-xl p-4 sm:p-8 lg:p-10 shadow-xs">
       {submitSuccess ? (
         /* Verified Database Success Confirmation Screen */
         <div className="space-y-6">

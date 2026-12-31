@@ -147,7 +147,7 @@ export default function RefurbishmentProcessSticky() {
 
             {/* Real Compressor Photo — Larger Presentation */}
             <img
-              src="/ac_compressor.png"
+              src="/ac_compressor.webp"
               alt="Zcool Refurbished AC Compressor Validation"
               className="relative z-10 max-h-[380px] sm:max-h-[460px] lg:max-h-[540px] xl:max-h-[580px] w-auto object-contain filter drop-shadow-[0_28px_45px_rgba(0,0,0,0.85)] select-none transition-all duration-300"
               width={480}

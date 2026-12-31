@@ -102,7 +102,7 @@ export default function BlogPage() {
                 <div className="relative bg-white/5 border border-white/10 rounded-2xl p-6 backdrop-blur-xs max-w-xs space-y-3">
                   <div className="relative h-44 w-full bg-slate-900/40 rounded-xl overflow-hidden flex items-center justify-center p-2">
                     <Image
-                      src="/ac_compressor.png"
+                      src="/ac_compressor.webp"
                       alt="Commercial AC Compressor"
                       width={200}
                       height={160}

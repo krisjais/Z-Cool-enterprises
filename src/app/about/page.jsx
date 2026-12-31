@@ -44,28 +44,28 @@ const SUPPLY_CATEGORIES = [
     brands: ['Copeland', 'Daikin'],
     desc: 'Hermetic scroll compressors for commercial package AC, ductable units, VRF/VRV systems, and water chillers.',
     href: '/products?type=Scroll',
-    image: '/ac_compressor.png',
+    image: '/ac_compressor.webp',
   },
   {
     name: 'Rotary Compressors',
     brands: ['LG'],
     desc: 'Single and twin rotary compressors for commercial cassette, split, and tower AC units.',
     href: '/products?type=Rotary',
-    image: '/ac_compressor_2.png',
+    image: '/ac_compressor_2.webp',
   },
   {
     name: 'Reciprocating Compressors',
     brands: ['Danfoss', 'Copeland'],
     desc: 'Hermetic and semi-hermetic reciprocating compressors for cold storage, commercial refrigeration, and industrial process cooling.',
     href: '/products?type=Reciprocating',
-    image: '/ac_compressor_3.png',
+    image: '/ac_compressor_3.webp',
   },
   {
     name: 'VRF / VRV Compressors',
     brands: ['Daikin'],
     desc: 'DC Inverter scroll compressors for Daikin VRV IV and VRV V outdoor units.',
     href: '/products?category=VRF',
-    image: '/ac_compressor_2.png',
+    image: '/ac_compressor_2.webp',
   },
 ];
 
@@ -176,7 +176,7 @@ export default function AboutPage() {
               <ScrollReveal delay={200} direction="scale" distance={16}>
                 <div className="w-full bg-white/5 border border-white/10 rounded-2xl p-6 flex items-center justify-center">
                   <img
-                    src="/ac_compressor.png"
+                    src="/ac_compressor.webp"
                     alt="Refurbished AC compressor ready for B2B supply"
                     className="max-h-60 object-contain hover:scale-105 transition-transform duration-300"
                     width={380}

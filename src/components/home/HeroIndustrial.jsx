@@ -161,7 +161,7 @@ export default function HeroIndustrial() {
 
                 {/* Hero Compressor Image - Majestic Large Scale (~40-45% Visual Area) */}
                 <img
-                  src="/ac_compressor.png"
+                  src="/ac_compressor.webp"
                   alt="Zcool Industrial Refurbished AC Compressor"
                   className="relative z-10 max-h-[460px] sm:max-h-[540px] lg:max-h-[600px] xl:max-h-[640px] w-auto object-contain filter drop-shadow-[0_28px_45px_rgba(0,0,0,0.85)] select-none"
                   width={520}

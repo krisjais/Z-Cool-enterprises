@@ -257,7 +257,7 @@ export default function AdminDashboardPage() {
       displacement: '',
       refrigerant: '',
       application: '',
-      images: ['/ac_compressor.png'],
+      images: ['/ac_compressor.webp'],
     });
     setNewImageUrl('');
     setIsProductModalOpen(true);

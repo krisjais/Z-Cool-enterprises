@@ -40,7 +40,7 @@ const PROCESS_STAGES = [
     desc: 'Units are acquired from decommissioned commercial HVAC systems, surplus inventory, and verified trade channels. Each incoming compressor undergoes an immediate visual check for shell integrity, terminal block condition, and connection ports.',
     focusArea: 'OEM CASING & SERIAL STAMP',
     annotation: 'Visual shell assessment for genuine OEM serial stamping, housing integrity, and terminal block condition.',
-    image: '/ac_compressor.png',
+    image: '/ac_compressor.webp',
     markerPosition: 'top-[36%] left-[32%]',
   },
   {
@@ -52,7 +52,7 @@ const PROCESS_STAGES = [
     desc: 'Each compressor is examined against manufacturer technical specifications. Our technicians verify mounting footprint alignment, suction and discharge port threads, and inspect for external damage or casing corrosion.',
     focusArea: 'MOUNTING FOOTPRINT & PORTS',
     annotation: 'Verification of mounting footprint dimensions, port threads, and external casing condition.',
-    image: '/ac_compressor_2.png',
+    image: '/ac_compressor_2.webp',
     markerPosition: 'top-[22%] right-[28%]',
   },
   {
@@ -64,7 +64,7 @@ const PROCESS_STAGES = [
     desc: 'Units undergo electrical continuity and operational checks. Motor winding integrity and terminal block connections are verified to ensure operational viability under commercial electrical supply.',
     focusArea: 'TERMINAL BOX & WINDING INTEGRITY',
     annotation: 'Electrical continuity check, terminal condition review, and motor winding verification.',
-    image: '/ac_compressor.png',
+    image: '/ac_compressor.webp',
     markerPosition: 'top-[52%] left-[34%]',
   },
   {
@@ -76,7 +76,7 @@ const PROCESS_STAGES = [
     desc: 'External surfaces are thoroughly cleaned and prepared. Dependent on unit requirement and incoming condition, connection stubs are cleaned, internal oil condition is evaluated, and servicing work is performed.',
     focusArea: 'HOUSING & CONNECTION STUBS',
     annotation: 'Cleaning of external casing, port servicing, and evaluation of lubrication status.',
-    image: '/ac_compressor_3.png',
+    image: '/ac_compressor_3.webp',
     markerPosition: 'bottom-[28%] right-[34%]',
   },
   {
@@ -88,7 +88,7 @@ const PROCESS_STAGES = [
     desc: 'Units are assigned an accurate condition label (Refurbished, Tested, Pressure Tested, Bench Tested, or Overhauled). Suction and discharge ports are sealed with protective caps to prevent contamination during warehousing.',
     focusArea: 'SEALED SERVICE PORTS',
     annotation: 'Application of protective port seals and assignment of verified condition label.',
-    image: '/ac_compressor_2.png',
+    image: '/ac_compressor_2.webp',
     markerPosition: 'top-[16%] left-[45%]',
   },
   {
@@ -100,7 +100,7 @@ const PROCESS_STAGES = [
     desc: 'Compressors are packaged for freight transit with protective crating and vibration dampening. Technical compatibility is reviewed with buyers prior to dispatch from our Mumbai central warehouse.',
     focusArea: 'PALLET MOUNTING & PROTECTION',
     annotation: 'Reinforced pallet securing, transit wrap, and dispatch documentation for Pan-India freight.',
-    image: '/ac_compressor.png',
+    image: '/ac_compressor.webp',
     markerPosition: 'bottom-[14%] left-[45%]',
   },
 ];
@@ -316,7 +316,7 @@ export default function RefurbishmentProcessView({ featuredProducts = [] }) {
 
               {/* Real Compressor Photo */}
               <img
-                src="/ac_compressor.png"
+                src="/ac_compressor.webp"
                 alt="Zcool Compressor Refurbishment"
                 className="relative z-10 max-h-[320px] sm:max-h-[400px] lg:max-h-[440px] w-auto object-contain select-none transition-transform duration-300"
                 width={440}
@@ -581,7 +581,7 @@ export default function RefurbishmentProcessView({ featuredProducts = [] }) {
             {/* Right Column: Large Compressor Image Presentation (~40%) */}
             <div className="lg:col-span-5 bg-[#FAFAFA] border border-slate-200 rounded-lg p-6 flex flex-col items-center justify-center min-h-[300px] shadow-xs">
               <img
-                src="/ac_compressor_2.png"
+                src="/ac_compressor_2.webp"
                 alt="Refurbished compressor condition"
                 className="max-h-[260px] w-auto object-contain select-none"
               />

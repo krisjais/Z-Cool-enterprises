@@ -5,11 +5,11 @@ import { COMPANY_DETAILS } from '@/constants/company';
 
 export default function Footer() {
   return (
-    <footer className="bg-[#0A1E36] text-slate-300 border-t border-[#1E3A5F] pt-14 pb-10 font-sans">
+    <footer className="bg-[#0A1E36] text-slate-300 border-t border-[#1E3A5F] pt-10 sm:pt-14 pb-8 sm:pb-10 font-sans">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
         {/* Main Footer Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-10 pb-12 border-b border-[#1E3A5F]">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-7 sm:gap-8 lg:gap-10 pb-10 sm:pb-12 border-b border-[#1E3A5F]">
 
           {/* Brand Summary Column (4 cols) */}
           <div className="lg:col-span-4 space-y-4">
@@ -53,34 +53,34 @@ export default function Footer() {
             <h3 className="font-mono text-xs font-semibold uppercase tracking-wider text-white">
               Navigation
             </h3>
-            <ul className="space-y-2.5 text-sm text-slate-300">
+            <ul className="space-y-1.5 sm:space-y-2.5 text-sm text-slate-300">
               <li>
-                <Link href="/products" className="hover:text-white transition-colors">
+                <Link href="/products" className="inline-block py-1 sm:py-0 hover:text-white transition-colors">
                   Compressor Catalogue
                 </Link>
               </li>
               <li>
-                <Link href="/#nameplate-matching" className="hover:text-white transition-colors">
+                <Link href="/#nameplate-matching" className="inline-block py-1 sm:py-0 hover:text-white transition-colors">
                   Model Matching
                 </Link>
               </li>
               <li>
-                <Link href="/applications" className="hover:text-white transition-colors">
+                <Link href="/applications" className="inline-block py-1 sm:py-0 hover:text-white transition-colors">
                   Applications
                 </Link>
               </li>
               <li>
-                <Link href="/brands" className="hover:text-white transition-colors">
+                <Link href="/brands" className="inline-block py-1 sm:py-0 hover:text-white transition-colors">
                   Sourced Brands
                 </Link>
               </li>
               <li>
-                <Link href="/about" className="hover:text-white transition-colors">
+                <Link href="/about" className="inline-block py-1 sm:py-0 hover:text-white transition-colors">
                   About Z Cool
                 </Link>
               </li>
               <li>
-                <Link href="/contact" className="hover:text-white transition-colors">
+                <Link href="/contact" className="inline-block py-1 sm:py-0 hover:text-white transition-colors">
                   Contact Desk
                 </Link>
               </li>

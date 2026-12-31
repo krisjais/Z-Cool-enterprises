@@ -15,7 +15,7 @@ const CATEGORY_DETAILS = [
     type: 'Hermetic Orbital Scroll Mechanism',
     application: 'Commercial Package AC, Ductable Systems, Water Chillers',
     refrigerant: 'R22 / R407C / R410A',
-    image: '/ac_compressor.png',
+    image: '/ac_compressor.webp',
     representativeModel: 'Copeland ZR72KC-TFD / Daikin JT160',
     description: 'Continuous compression with orbiting scroll spiral design. Delivers high volumetric efficiency, smooth torque delivery, and reliable duty in central air conditioning plants.',
     highlightPoints: [
@@ -33,7 +33,7 @@ const CATEGORY_DETAILS = [
     type: 'Hermetic Single & Twin Rotary Piston',
     application: 'Commercial Splits, Ceiling Cassettes, Tower ACs',
     refrigerant: 'R410A / R32',
-    image: '/ac_compressor_2.png',
+    image: '/ac_compressor_2.webp',
     representativeModel: 'LG HQ034P / Multi-Brand Rotary',
     description: 'Precision roller inside a cylindrical chamber. Engineered for compact footprint, low operating noise, and direct replacement in high-ambient commercial split applications.',
     highlightPoints: [
@@ -51,7 +51,7 @@ const CATEGORY_DETAILS = [
     type: 'Piston / Semi-Hermetic & Hermetic Reciprocating',
     application: 'Cold Storage, Walk-in Freezers, Industrial Process Cooling',
     refrigerant: 'R404A / R134a / R22',
-    image: '/ac_compressor_3.png',
+    image: '/ac_compressor_3.webp',
     representativeModel: 'Danfoss Maneurop MTZ64 / Copeland Discus',
     description: 'Heavy cast iron piston assemblies engineered for wide pressure ratios, low evaporation temperatures, and demanding multi-rack cold chain refrigeration installations.',
     highlightPoints: [
@@ -69,7 +69,7 @@ const CATEGORY_DETAILS = [
     type: 'DC Inverter Variable Speed Scroll',
     application: 'Daikin VRV IV/V, Mitsubishi Electric, Multi-Split VRF',
     refrigerant: 'R410A DC Inverter Drive',
-    image: '/ac_compressor_2.png',
+    image: '/ac_compressor_2.webp',
     representativeModel: 'Daikin JT300 DC Inverter',
     description: 'Frequency-modulated DC brushless motor scroll compressors designed specifically for variable refrigerant flow condensing circuits with multi-evaporator zoning.',
     highlightPoints: [

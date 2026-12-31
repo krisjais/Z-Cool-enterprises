@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
-import { ArrowRight, Camera, FileText } from 'lucide-react';
+import { ArrowRight, Camera, ChevronLeft, ChevronRight, FileText } from 'lucide-react';
 import QuoteModal from '../ui/QuoteModal';
 import { PRODUCTS_CATALOG } from '@/data/products';
 import { resolveImageUrl, isCatalogueReviewModeActive, matchesReviewMode } from '@/lib/api';
@@ -23,6 +23,13 @@ export default function FeaturedModelsSection() {
   const [isQuoteOpen, setIsQuoteOpen] = useState(false);
   const [selectedProduct, setSelectedProduct] = useState(null);
   const sectionRef = useRef(null);
+  const mobileModelsRailRef = useRef(null);
+
+  const scrollModelsRail = (dir) => {
+    const el = mobileModelsRailRef.current;
+    if (!el) return;
+    el.scrollBy({ left: dir * 280, behavior: 'smooth' });
+  };
 
   const activeCatalog = isCatalogueReviewModeActive()
     ? PRODUCTS_CATALOG.filter(matchesReviewMode)
@@ -111,7 +118,7 @@ export default function FeaturedModelsSection() {
           <div className="md:hidden space-y-5">
             {displayProducts[0] && (() => {
               const lead = displayProducts[0];
-              const leadImg = Array.isArray(lead.images) && lead.images[0] ? resolveImageUrl(lead.images[0]) : '/ac_compressor.png';
+              const leadImg = Array.isArray(lead.images) && lead.images[0] ? resolveImageUrl(lead.images[0]) : '/ac_compressor.webp';
               const leadSpecs = Array.isArray(lead.keySpecs) && lead.keySpecs.length > 0
                 ? lead.keySpecs.slice(0, 2)
                 : [
@@ -142,6 +149,7 @@ export default function FeaturedModelsSection() {
                       width={220}
                       height={176}
                       loading="lazy"
+                      decoding="async"
                     />
                   </Link>
 
@@ -197,18 +205,38 @@ export default function FeaturedModelsSection() {
 
             {displayProducts.length > 1 && (
               <div>
-                <div className="flex items-center justify-between text-[11px] font-mono uppercase tracking-wider text-slate-500 mb-2.5">
-                  <span>Swipe More Models</span>
-                  <span>{displayProducts.length - 1} Units</span>
+                <div className="flex items-center justify-between gap-2 mb-2.5">
+                  <span className="text-[11px] font-mono uppercase tracking-wider text-slate-600 font-medium">
+                    Swipe More Models · {displayProducts.length - 1} Units
+                  </span>
+                  <div className="flex items-center gap-1.5">
+                    <button
+                      type="button"
+                      onClick={() => scrollModelsRail(-1)}
+                      aria-label="Previous featured model"
+                      className="w-9 h-9 rounded-md border border-slate-200 bg-white text-[#0A1E36] flex items-center justify-center active:scale-95 transition-transform cursor-pointer"
+                    >
+                      <ChevronLeft size={16} />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => scrollModelsRail(1)}
+                      aria-label="Next featured model"
+                      className="w-9 h-9 rounded-md border border-slate-200 bg-white text-[#0A1E36] flex items-center justify-center active:scale-95 transition-transform cursor-pointer"
+                    >
+                      <ChevronRight size={16} />
+                    </button>
+                  </div>
                 </div>
                 <div
+                  ref={mobileModelsRailRef}
                   role="region"
                   aria-label="Additional Featured Compressors"
                   tabIndex={0}
                   className="flex gap-3.5 overflow-x-auto snap-x snap-mandatory scroll-pl-4 -mx-4 px-4 pb-2 no-scrollbar"
                 >
                   {displayProducts.slice(1).map((product) => {
-                    const rawImg = Array.isArray(product.images) && product.images[0] ? resolveImageUrl(product.images[0]) : '/ac_compressor.png';
+                    const rawImg = Array.isArray(product.images) && product.images[0] ? resolveImageUrl(product.images[0]) : '/ac_compressor.webp';
                     const specs = Array.isArray(product.keySpecs) && product.keySpecs.length > 0
                       ? product.keySpecs.slice(0, 2)
                       : [
@@ -243,6 +271,7 @@ export default function FeaturedModelsSection() {
                               width={160}
                               height={120}
                               loading="lazy"
+                              decoding="async"
                             />
                           </Link>
 
@@ -296,7 +325,7 @@ export default function FeaturedModelsSection() {
           {/* Desktop & Tablet Product Grid (>= 768px) */}
           <div className="hidden md:grid md:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-6">
             {displayProducts.map((product) => {
-              const rawImg = Array.isArray(product.images) && product.images[0] ? resolveImageUrl(product.images[0]) : '/ac_compressor.png';
+              const rawImg = Array.isArray(product.images) && product.images[0] ? resolveImageUrl(product.images[0]) : '/ac_compressor.webp';
               const specs = Array.isArray(product.keySpecs) && product.keySpecs.length > 0
                 ? product.keySpecs.slice(0, 2)
                 : [
@@ -333,6 +362,7 @@ export default function FeaturedModelsSection() {
                         width={200}
                         height={160}
                         loading="lazy"
+                        decoding="async"
                       />
                     </Link>
 

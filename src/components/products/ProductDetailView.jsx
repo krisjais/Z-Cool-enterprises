@@ -64,20 +64,21 @@ export default function ProductDetailView({
   };
 
   // Determine whether this model has authentic photographic assets
+  const rawImages = product?.images;
   const hasRealImage = useMemo(() => {
     return (
       product?.imageType !== 'placeholder' &&
-      Array.isArray(product?.images) &&
-      product.images.length > 0 &&
-      Boolean(product.images[0])
+      Array.isArray(rawImages) &&
+      rawImages.length > 0 &&
+      Boolean(rawImages[0])
     );
-  }, [product?.imageType, product?.images]);
+  }, [product?.imageType, rawImages]);
 
   // Clean local image list
   const images = useMemo(() => {
-    if (!hasRealImage) return [];
-    return product.images.map(resolveImageUrl);
-  }, [hasRealImage, product?.images]);
+    if (!hasRealImage || !Array.isArray(rawImages)) return [];
+    return rawImages.map(resolveImageUrl);
+  }, [hasRealImage, rawImages]);
 
   // Always guarantee primary image is valid; defaults to index 0 (verified single compressor)
   const currentImage = images[selectedImgIdx] || images[0] || null;
@@ -265,7 +266,10 @@ export default function ProductDetailView({
       manufacturer: docInfo.manufacturer || product?.brand || 'Manufacturer',
       model: docInfo.model || product?.code || product?.modelNumber || '',
       isCatalogue: docInfo.isCatalogue,
+      isSpecSheet: docInfo.isSpecSheet,
       hasExactDatasheet: docInfo.hasExactDatasheet,
+      badgeLabel: docInfo.badgeLabel,
+      docType: docInfo.type,
     };
   }, [product]);
 
@@ -482,7 +486,7 @@ export default function ProductDetailView({
                   </div>
 
                   {/* Primary Visual Display Canvas (Unstretched, Contained) */}
-                  <div className="relative min-h-[360px] bg-white flex flex-col items-center justify-center p-6 overflow-hidden">
+                  <div className="relative aspect-[4/3] min-h-[260px] max-h-[380px] w-full bg-white flex flex-col items-center justify-center p-5 sm:p-6 overflow-hidden">
                     {hasRealImage ? (
                       <>
                         <div
@@ -504,11 +508,13 @@ export default function ProductDetailView({
                           <img
                             src={currentImage}
                             alt={`${product.brand || ''} ${product.code || product.name} - ${activeImageMeta.label}`}
+                            width={340}
+                            height={340}
                             className="max-h-[340px] w-auto max-w-[90%] object-contain select-none transition-transform duration-200 hover:scale-[1.02]"
                             loading="eager"
                             onError={(e) => {
                               e.currentTarget.onerror = null;
-                              e.currentTarget.src = '/ac_compressor.png';
+                              e.currentTarget.src = '/ac_compressor.webp';
                             }}
                           />
                           <div className="w-56 h-2 bg-slate-900/10 rounded-full blur-[3px] mt-3 pointer-events-none" />
@@ -566,7 +572,7 @@ export default function ProductDetailView({
                       <span>Click to switch</span>
                     </div>
 
-                    <div className="grid grid-cols-5 gap-2">
+                    <div className="grid grid-cols-4 sm:grid-cols-5 gap-2">
                       {images.map((img, idx) => {
                         const meta = getImageMeta(idx);
                         const isSelected = selectedImgIdx === idx;
@@ -575,24 +581,24 @@ export default function ProductDetailView({
                             key={idx}
                             type="button"
                             onClick={() => setSelectedImgIdx(idx)}
-                            className={`rounded-lg bg-white border p-1.5 flex flex-col items-center justify-between cursor-pointer transition-all min-h-[72px] ${isSelected
+                            className={`rounded-lg bg-white border p-2 flex flex-col items-center justify-between gap-1 cursor-pointer transition-all min-h-[76px] ${isSelected
                                 ? 'border-[#0E4B75] ring-2 ring-[#0E4B75]/30 shadow-xs bg-blue-50/40'
-                                : 'border-slate-200 hover:border-slate-300 opacity-80 hover:opacity-100'
+                                : 'border-slate-200 hover:border-slate-300 opacity-85 hover:opacity-100'
                               }`}
                             aria-label={`Select ${meta.label}`}
                             aria-current={isSelected ? 'true' : undefined}
                           >
-                            <span className="font-mono text-[9px] font-bold text-slate-500 self-start truncate w-full">
-                              {meta.thumbTag}
-                            </span>
-                            <div className="h-10 w-full flex items-center justify-center my-0.5">
+                            <div className="h-11 w-full flex items-center justify-center">
                               <img
                                 src={img}
                                 alt=""
-                                className="max-h-9 w-auto max-w-full object-contain"
+                                width={44}
+                                height={44}
+                                decoding="async"
+                                className="max-h-11 w-auto max-w-full object-contain"
                               />
                             </div>
-                            <span className={`text-[8px] font-mono uppercase font-semibold px-1 rounded ${meta.isVerified ? 'text-emerald-700 bg-emerald-50' : 'text-amber-800 bg-amber-50'}`}>
+                            <span className={`text-[9px] font-mono uppercase font-semibold px-1.5 py-0.5 rounded truncate max-w-full ${meta.isVerified ? 'text-emerald-700 bg-emerald-50' : 'text-amber-800 bg-amber-50'}`}>
                               {meta.thumbTag || (meta.isVerified ? 'OEM' : 'Ref')}
                             </span>
                           </button>
@@ -733,7 +739,7 @@ export default function ProductDetailView({
 
               {/* Primary Call to Action Buttons */}
               <div className="space-y-2.5 pt-1">
-                <div className="grid grid-cols-2 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <button
                     type="button"
                     onClick={() => setIsQuoteOpen(true)}
@@ -764,75 +770,100 @@ export default function ProductDetailView({
                 </button>
               </div>
 
-              {/* Dedicated Official Manufacturer Datasheet Card (Desktop) */}
+              {/* Dedicated Technical Documentation / Datasheet Card (Desktop) */}
               {verifiedDatasheet ? (
-                <div className="bg-gradient-to-r from-blue-50/80 to-slate-50 border border-blue-200 rounded-xl p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 shadow-2xs">
+                <div className="bg-gradient-to-r from-blue-50/80 to-slate-50 border border-blue-200 rounded-xl p-4 sm:p-5 space-y-3.5 shadow-2xs">
                   <div className="flex items-start gap-3">
                     <div className="w-10 h-10 rounded-lg bg-blue-100 border border-blue-200 flex items-center justify-center text-[#0E4B75] shrink-0">
                       <FileText size={20} />
                     </div>
-                    <div>
-                      <h4 className="text-xs font-mono font-bold text-slate-900 uppercase tracking-wide">
-                        {verifiedDatasheet.title || 'Official Manufacturer Datasheet'}
-                      </h4>
-                      <p className="text-xs text-slate-600 mt-0.5">
-                        {verifiedDatasheet.manufacturer} · {verifiedDatasheet.model} ({verifiedDatasheet.size} PDF)
+                    <div className="min-w-0 flex-1 space-y-1">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <h4 className="text-xs font-mono font-bold text-slate-900 uppercase tracking-wide">
+                          {verifiedDatasheet.title || 'Technical Specification Sheet'}
+                        </h4>
+                        <span
+                          className={`text-[10px] font-mono font-semibold px-2 py-0.5 rounded-full border shrink-0 ${
+                            verifiedDatasheet.hasExactDatasheet
+                              ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
+                              : verifiedDatasheet.isCatalogue
+                              ? 'bg-sky-50 text-[#0E4B75] border-sky-200'
+                              : 'bg-white text-slate-700 border-slate-200'
+                          }`}
+                        >
+                          {verifiedDatasheet.hasExactDatasheet
+                            ? 'Exact-Model OEM PDF'
+                            : verifiedDatasheet.isCatalogue
+                            ? 'OEM Series Catalogue'
+                            : 'Spec Sheet PDF'}
+                        </span>
+                      </div>
+                      <p className="text-xs text-slate-600 leading-relaxed">
+                        {verifiedDatasheet.manufacturer} · {verifiedDatasheet.model} · {verifiedDatasheet.filename}
                       </p>
                     </div>
                   </div>
 
-                  <a
-                    href={verifiedDatasheet.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    download={verifiedDatasheet.filename}
-                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#0E4B75] hover:bg-[#093757] text-white text-xs font-semibold shadow-xs transition-colors shrink-0"
-                  >
-                    <Download size={14} />
-                    <span>Download PDF</span>
-                  </a>
+                  <div className="flex flex-wrap items-center gap-2.5 pt-1 border-t border-blue-200/60">
+                    <a
+                      href={verifiedDatasheet.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center justify-center gap-1.5 min-h-[40px] px-4 py-2 rounded-lg bg-[#0E4B75] hover:bg-[#093757] text-white text-xs font-semibold shadow-xs transition-colors"
+                    >
+                      <ExternalLink size={14} />
+                      <span>View Datasheet (PDF)</span>
+                    </a>
+
+                    <a
+                      href={verifiedDatasheet.url}
+                      download={verifiedDatasheet.filename}
+                      className="inline-flex items-center justify-center gap-1.5 min-h-[40px] px-4 py-2 rounded-lg bg-white hover:bg-slate-50 border border-slate-300 text-[#0A1E36] text-xs font-semibold shadow-2xs transition-colors"
+                    >
+                      <Download size={14} className="text-[#0E4B75]" />
+                      <span>Download PDF</span>
+                    </a>
+                  </div>
                 </div>
               ) : (
-                <div className="bg-slate-50 border border-slate-200 rounded-xl p-4 shadow-2xs">
-                  <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
-                    <div className="flex items-start gap-3">
-                      <div className="w-10 h-10 rounded-lg bg-slate-200/70 border border-slate-300 flex items-center justify-center text-slate-600 shrink-0">
-                        <FileText size={20} />
-                      </div>
-                      <div>
-                        <div className="flex items-center gap-2">
-                          <h4 className="text-xs font-mono font-bold text-slate-900 uppercase tracking-wide">
-                            Manufacturer Technical Documentation
-                          </h4>
-                          <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200">
-                            Available Upon Request
-                          </span>
-                        </div>
-                        <p className="text-xs text-slate-600 mt-1 leading-relaxed">
-                          Datasheet currently unavailable — contact us for technical documentation. Official manufacturer technical datasheet, wiring schematics, and performance curves for {product.brand || 'OEM'} {product.code || product.name} are available upon request. Contact our engineering desk to receive verified OEM documentation.
-                        </p>
-                      </div>
+                <div className="bg-slate-50 border border-slate-200 rounded-xl p-4 sm:p-5 space-y-3.5 shadow-2xs">
+                  <div className="flex items-start gap-3">
+                    <div className="w-10 h-10 rounded-lg bg-slate-200/70 border border-slate-300 flex items-center justify-center text-slate-600 shrink-0">
+                      <FileText size={20} />
                     </div>
+                    <div className="min-w-0 flex-1 space-y-1">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <h4 className="text-xs font-mono font-bold text-slate-900 uppercase tracking-wide">
+                          Manufacturer Technical Documentation
+                        </h4>
+                        <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200 shrink-0">
+                          Available Upon Request
+                        </span>
+                      </div>
+                      <p className="text-xs text-slate-600 leading-relaxed">
+                        Datasheet currently unavailable — contact us for technical documentation. Official manufacturer technical datasheet, wiring schematics, and performance curves for {product.brand || 'OEM'} {product.code || product.name} are available upon request.
+                      </p>
+                    </div>
+                  </div>
 
-                    <div className="flex items-center gap-2 shrink-0">
-                      <a
-                        href={`${COMPANY_DETAILS.whatsappUrl}?text=${whatsappDatasheetMessage}`}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 px-3 py-2 rounded-lg bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-800 text-xs font-semibold transition-colors"
-                      >
-                        <MessageSquare size={13} />
-                        <span>Inquire via WhatsApp</span>
-                      </a>
-                      <button
-                        type="button"
-                        onClick={() => setIsQuoteOpen(true)}
-                        className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-white hover:bg-slate-100 border border-slate-300 text-slate-800 text-xs font-semibold shadow-2xs transition-colors cursor-pointer"
-                      >
-                        <Mail size={14} className="text-[#0E4B75]" />
-                        <span>Request OEM Datasheet</span>
-                      </button>
-                    </div>
+                  <div className="flex flex-wrap items-center gap-2.5 pt-1 border-t border-slate-200/80">
+                    <a
+                      href={`${COMPANY_DETAILS.whatsappUrl}?text=${whatsappDatasheetMessage}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center justify-center gap-1.5 min-h-[40px] px-4 py-2 rounded-lg bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-800 text-xs font-semibold transition-colors"
+                    >
+                      <MessageSquare size={14} />
+                      <span>Inquire via WhatsApp</span>
+                    </a>
+                    <button
+                      type="button"
+                      onClick={() => setIsQuoteOpen(true)}
+                      className="inline-flex items-center justify-center gap-1.5 min-h-[40px] px-4 py-2 rounded-lg bg-white hover:bg-slate-100 border border-slate-300 text-slate-800 text-xs font-semibold shadow-2xs transition-colors cursor-pointer"
+                    >
+                      <Mail size={14} className="text-[#0E4B75]" />
+                      <span>Request Datasheet</span>
+                    </button>
                   </div>
                 </div>
               )}
@@ -937,6 +968,9 @@ export default function ProductDetailView({
                         <img
                           src={resolveImageUrl(item.images[0])}
                           alt={item.name}
+                          width={120}
+                          height={96}
+                          decoding="async"
                           className="max-h-24 w-auto object-contain group-hover:scale-105 transition-transform"
                           loading="lazy"
                         />
@@ -1027,6 +1061,8 @@ export default function ProductDetailView({
                         <img
                           src={currentImage}
                           alt={`${product.brand || ''} ${product.code || product.name}`}
+                          width={160}
+                          height={125}
                           className="max-h-[125px] w-auto max-w-[85%] object-contain select-none"
                           loading="eager"
                         />
@@ -1196,28 +1232,38 @@ export default function ProductDetailView({
 
                   {/* Datasheet Card (Mobile) */}
                   {verifiedDatasheet ? (
-                    <div className="bg-blue-50/80 border border-blue-200 rounded-xl p-3.5 flex items-center justify-between gap-3">
-                      <div className="flex items-center gap-2.5 min-w-0">
-                        <FileText size={18} className="text-[#0E4B75] shrink-0" />
-                        <div className="min-w-0">
-                          <span className="text-xs font-mono font-bold text-slate-900 block truncate">
-                            {verifiedDatasheet.title || 'Official OEM Datasheet'}
+                    <div className="bg-blue-50/80 border border-blue-200 rounded-xl p-3.5 space-y-3">
+                      <div className="flex items-start gap-2.5 min-w-0">
+                        <FileText size={18} className="text-[#0E4B75] shrink-0 mt-0.5" />
+                        <div className="min-w-0 flex-1">
+                          <span className="text-xs font-mono font-bold text-slate-900 block leading-snug">
+                            {verifiedDatasheet.title || 'Technical Specification Sheet'}
                           </span>
-                          <span className="text-[11px] text-slate-600 block truncate">
-                            {verifiedDatasheet.model} · {verifiedDatasheet.size}
+                          <span className="text-[11px] text-slate-600 block mt-0.5 break-all">
+                            {verifiedDatasheet.model} · {verifiedDatasheet.filename}
                           </span>
                         </div>
                       </div>
 
-                      <a
-                        href={verifiedDatasheet.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        download={verifiedDatasheet.filename}
-                        className="px-3 py-1.5 rounded-lg bg-[#0E4B75] text-white text-xs font-semibold shrink-0"
-                      >
-                        Download
-                      </a>
+                      <div className="grid grid-cols-2 gap-2">
+                        <a
+                          href={verifiedDatasheet.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="min-h-[38px] px-3 py-1.5 rounded-lg bg-[#0E4B75] hover:bg-[#093757] text-white text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors"
+                        >
+                          <ExternalLink size={13} />
+                          <span>View PDF</span>
+                        </a>
+                        <a
+                          href={verifiedDatasheet.url}
+                          download={verifiedDatasheet.filename}
+                          className="min-h-[38px] px-3 py-1.5 rounded-lg bg-white hover:bg-slate-50 border border-slate-300 text-[#0A1E36] text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors"
+                        >
+                          <Download size={13} className="text-[#0E4B75]" />
+                          <span>Download</span>
+                        </a>
+                      </div>
                     </div>
                   ) : (
                     <div className="bg-slate-50 border border-slate-200 rounded-xl p-3.5 space-y-2.5">
@@ -1241,7 +1287,7 @@ export default function ProductDetailView({
                         className="w-full min-h-[36px] px-3 py-1.5 rounded-lg bg-white border border-slate-300 text-slate-800 text-xs font-semibold flex items-center justify-center gap-1.5 cursor-pointer shadow-2xs"
                       >
                         <Mail size={13} className="text-[#0E4B75]" />
-                        <span>Request OEM Datasheet</span>
+                        <span>Request Datasheet</span>
                       </button>
                     </div>
                   )}
@@ -1384,6 +1430,8 @@ export default function ProductDetailView({
             <img
               src={images[fullscreenImgIdx]}
               alt={product.name}
+              width={900}
+              height={900}
               className="max-h-[80vh] max-w-[90vw] object-contain select-none"
             />
           </div>

@@ -4661,7 +4661,7 @@ export const PRODUCTS_CATALOG = [
     },
     "images": [
       "/products/airconditionercompressor-source/tecumseh/tecumseh-aw235th-compressor-125x125-e0e0c03d.webp",
-      "/products/verified/tecumseh-aw5532f-primary.jpg"
+      "/products/verified/tecumseh-aw5532f-primary.webp"
     ],
     "datasheet": {
       "available": true,
@@ -4742,8 +4742,8 @@ export const PRODUCTS_CATALOG = [
       }
     },
     "images": [
-      "/products/verified/tecumseh-aw5532f-primary.jpg",
-      "/products/verified/tecumseh-aw5532f-gallery.jpg"
+      "/products/verified/tecumseh-aw5532f-primary.webp",
+      "/products/verified/tecumseh-aw5532f-gallery.webp"
     ],
     "datasheet": {
       "available": true,
@@ -5644,10 +5644,10 @@ export const PRODUCTS_CATALOG = [
       }
     },
     "images": [
-      "/products/verified/highly-ate690uc3q9jk-primary.jpg",
-      "/products/verified/highly-ate690uc3q9jk-nameplate.jpg",
-      "/products/verified/highly-ate690uc3q9jk-profile.jpg",
-      "/products/verified/highly-ate690uc3q9jk-warehouse.jpg"
+      "/products/verified/highly-ate690uc3q9jk-primary.webp",
+      "/products/verified/highly-ate690uc3q9jk-nameplate.webp",
+      "/products/verified/highly-ate690uc3q9jk-profile.webp",
+      "/products/verified/highly-ate690uc3q9jk-warehouse.webp"
     ],
     "datasheet": {
       "available": true,

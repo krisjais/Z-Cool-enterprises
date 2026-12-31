@@ -881,7 +881,7 @@ export default function ProductManagementSection({
                   const firstImg =
                     Array.isArray(prod.images) && prod.images.length > 0
                       ? prod.images[0]
-                      : '/ac_compressor.png';
+                      : '/ac_compressor.webp';
                   const primaryImgUrl = resolveImageUrl(firstImg);
                   const isActive = prod.status ? prod.status.toLowerCase() === 'active' : true;
                   const inStock = prod.inStock !== false && prod.availability !== 'OUT OF STOCK';
@@ -897,7 +897,7 @@ export default function ProductManagementSection({
                               alt={prod.name}
                               onError={(e) => {
                                 e.currentTarget.onerror = null;
-                                e.currentTarget.src = '/ac_compressor.png';
+                                e.currentTarget.src = '/ac_compressor.webp';
                               }}
                               className="max-h-full max-w-full object-contain"
                             />
@@ -1005,7 +1005,7 @@ export default function ProductManagementSection({
               const firstImg =
                 Array.isArray(prod.images) && prod.images.length > 0
                   ? prod.images[0]
-                  : '/ac_compressor.png';
+                  : '/ac_compressor.webp';
               const primaryImgUrl = resolveImageUrl(firstImg);
               const inStock = prod.inStock !== false && prod.availability !== 'OUT OF STOCK';
 
@@ -1020,7 +1020,7 @@ export default function ProductManagementSection({
                       alt={prod.name}
                       onError={(e) => {
                         e.currentTarget.onerror = null;
-                        e.currentTarget.src = '/ac_compressor.png';
+                        e.currentTarget.src = '/ac_compressor.webp';
                       }}
                       className="w-16 h-16 object-contain bg-slate-50 rounded border border-slate-200 shrink-0"
                     />
@@ -1377,7 +1377,7 @@ export default function ProductManagementSection({
                             alt={`Preview ${idx + 1}`}
                             onError={(e) => {
                               e.currentTarget.onerror = null;
-                              e.currentTarget.src = '/ac_compressor.png';
+                              e.currentTarget.src = '/ac_compressor.webp';
                             }}
                             className="max-h-full max-w-full object-contain"
                           />
@@ -1441,7 +1441,7 @@ export default function ProductManagementSection({
                     <div className="flex gap-1.5">
                       <input
                         type="text"
-                        placeholder="https://... or /ac_compressor.png"
+                        placeholder="https://... or /ac_compressor.webp"
                         value={customImageUrl}
                         onChange={(e) => setCustomImageUrl(e.target.value)}
                         className="flex-1 px-3 py-1.5 border border-slate-300 rounded text-xs text-slate-900 focus:outline-none focus:border-[#1D6FA3]"
